@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Healphy – Prototyp</title>
+
+</head>
+<body>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#E9EAE6}
+.hp-pt{--e:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.32,.5,1);position:relative;width:414px;height:896px;border-radius:40px;overflow:hidden;background:#F3F4F6;font-family:'Figtree',system-ui,sans-serif;color:#111827;-webkit-font-smoothing:antialiased;isolation:isolate}
+.hp-pt *{box-sizing:border-box}
+:where(.hp-pt) :where(button){font-family:inherit;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hp-pt button:focus-visible{outline:2px solid #111827;outline-offset:3px}
+.hp-pt-abs{position:absolute}
+/* Hintergründe */
+.hp-pt-bg{position:absolute;inset:0;transition:opacity 500ms ease;pointer-events:none}
+.hp-pt-blob{position:absolute;border-radius:50%;filter:blur(90px)}
+.hp-pt-bg-list{background:#F2F1EA;opacity:0}
+.hp-pt[data-screen="list"] .hp-pt-bg-list{opacity:1}
+/* Screens: Dashboard */
+.hp-pt-dash{transition:opacity 260ms ease,transform 420ms var(--e)}
+.hp-pt:not([data-screen="dash"]) .hp-pt-dash{opacity:0;pointer-events:none}
+.hp-pt[data-screen="list"] .hp-pt-greet{transform:translateY(-10px)}
+.hp-pt[data-screen="list"] .hp-pt-week{transform:translateY(28px)}
+.hp-pt[data-screen="list"] .hp-pt-navwrap{transform:translateY(130px)}
+.hp-pt[data-screen="dash"] .hp-pt-dash{transition-delay:120ms}
+/* Glas */
+.hp-pt-glass{background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);border-radius:24px;box-shadow:0 8px 28px rgba(69,89,61,.09);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+/* Einheitskarte (wandert zwischen Dashboard und Liste) */
+.hp-pt-card{position:absolute;left:16px;top:136px;width:382px;height:358px;border-radius:24px;border:1px solid #E5E7EB;overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12);transition:top 460ms var(--e),height 460ms var(--e);z-index:5}
+.hp-pt[data-screen="list"] .hp-pt-card{top:99px;height:156px}
+.hp-pt-grad{position:absolute;inset:0;transition:opacity 520ms ease}
+.hp-pt-grad-5{background:radial-gradient(244px 244px at 18% 12%, rgba(242,225,90,.95) 0%, rgba(242,225,90,0) 100%),radial-gradient(237px 237px at 94.9% 85.1%, rgba(124,191,238,.65) 0%, rgba(124,191,238,0) 100%),#EEEEDD}
+.hp-pt-grad-10{background:radial-gradient(165px 165px at 32% 18%, rgba(242,225,90,.8) 0%, rgba(242,225,90,0) 100%),radial-gradient(217px 217px at 87.9% 58%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(217px 217px at 7.9% 92%, rgba(143,212,192,.75) 0%, rgba(143,212,192,0) 100%),#E4EEEA}
+.hp-pt-grad-15{background:radial-gradient(156px 156px at 92% 6%, rgba(242,225,90,.7) 0%, rgba(242,225,90,0) 100%),radial-gradient(211px 211px at 42.1% 72.1%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(176px 176px at 5% 30%, rgba(143,212,192,.55) 0%, rgba(143,212,192,0) 100%),#D9E8F1}
+.hp-pt:not([data-unit="5"]) .hp-pt-grad-5,.hp-pt:not([data-unit="10"]) .hp-pt-grad-10,.hp-pt:not([data-unit="15"]) .hp-pt-grad-15{opacity:0}
+/* Segment-Control */
+.hp-pt-ctrl{position:absolute;left:16px;top:16px;width:348px;height:54px;border-radius:999px;background:rgba(255,255,255,.19);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 3px rgba(17,24,39,.07);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hp-pt-pill{position:absolute;left:4px;top:3px;width:113px;height:44px;border-radius:999px;background:rgba(255,255,255,.36);border:1px solid rgba(255,255,255,.9);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12),inset 0 1px 2px rgba(255,255,255,.95),inset 0 -1px 3px rgba(17,24,39,.06);transition:transform 480ms var(--spring)}
+.hp-pt[data-unit="10"] .hp-pt-pill{transform:translateX(113px)}
+.hp-pt[data-unit="15"] .hp-pt-pill{transform:translateX(226px)}
+.hp-pt-seg{position:absolute;top:4px;width:113px;height:44px;border-radius:999px;font-size:14px;line-height:20px;color:#4B5563;display:flex;align-items:center;justify-content:center;transition:color 300ms ease}
+.hp-pt-seg span{transition:font-weight 200ms ease}
+.hp-pt[data-unit="5"] .hp-pt-seg[data-pick="5"],.hp-pt[data-unit="10"] .hp-pt-seg[data-pick="10"],.hp-pt[data-unit="15"] .hp-pt-seg[data-pick="15"]{color:#111827;font-weight:700}
+/* Wechseltexte je Einheit */
+.hp-pt-swap{position:absolute;left:0;top:0;white-space:nowrap;transition:opacity 260ms ease,transform 380ms var(--e)}
+.hp-pt-swap[data-u]{opacity:0;transform:translateY(6px);pointer-events:none}
+.hp-pt[data-unit="5"] .hp-pt-swap[data-u="5"],.hp-pt[data-unit="10"] .hp-pt-swap[data-u="10"],.hp-pt[data-unit="15"] .hp-pt-swap[data-u="15"]{opacity:1;transform:none;transition-delay:90ms}
+.hp-pt-title{position:absolute;left:16px;top:82px;width:256px;height:32px;font-size:24px;line-height:32px;transition:font-size 460ms var(--e)}
+.hp-pt[data-screen="list"] .hp-pt-title{font-size:20px}
+.hp-pt-meta{position:absolute;left:16px;width:256px;height:20px;font-size:14px;line-height:20px;color:#4B5563;transition:opacity 220ms ease}
+.hp-pt-badge{position:absolute;left:280px;top:82px;height:24px;padding:4px 12px;border-radius:999px;background:#272727;color:#fff;font-size:12px;line-height:16px;font-weight:700;transition:opacity 260ms ease,transform 380ms var(--spring)}
+.hp-pt:not([data-unit="10"]) .hp-pt-badge{opacity:0;transform:scale(.85)}
+.hp-pt-row{position:absolute;left:16px;top:118px;width:348px;height:20px;font-size:14px;line-height:20px;color:#4B5563;opacity:0;transition:opacity 220ms ease}
+.hp-pt[data-screen="list"] .hp-pt-row{opacity:1;transition-delay:220ms}
+.hp-pt[data-screen="list"] .hp-pt-dashonly{opacity:0;pointer-events:none}
+.hp-pt-dashonly{transition:opacity 180ms ease}
+.hp-pt[data-screen="dash"] .hp-pt-dashonly{transition:opacity 260ms ease 240ms}
+/* Chips */
+.hp-pt-chips{position:absolute;left:16px;top:174px;width:348px}
+.hp-pt-chiplabel{position:relative;height:20px;font-size:14px;line-height:20px;font-weight:700;color:#4B5563}
+.hp-pt-chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hp-pt-chip{height:24px;padding:0 11px;display:inline-flex;align-items:center;border-radius:999px;font-size:12px;line-height:16px;background:#F3F4F6;color:#4B5563;border:1px dashed transparent;transition:background-color 320ms ease,border-color 320ms ease,color 320ms ease,transform 380ms var(--spring)}
+.hp-pt[data-unit="5"] .hp-pt-chip:not([data-in~="5"]),.hp-pt[data-unit="10"] .hp-pt-chip:not([data-in~="10"]),.hp-pt[data-unit="15"] .hp-pt-chip:not([data-in~="15"]){background:transparent;border-color:rgba(75,85,99,.45);color:#6B7580}
+/* Buttons */
+.hp-pt-btns{position:absolute;left:16px;top:284px;width:348px;display:flex;gap:12px}
+.hp-pt-btn{height:56px;border-radius:999px;font-size:16px;line-height:24px;display:flex;align-items:center;justify-content:center;transition:transform 160ms ease,box-shadow 200ms ease}
+.hp-pt-btn:active{transform:scale(.97)}
+.hp-pt-btn-light{flex:1;background:rgba(255,255,255,.62);border:1px solid #DFE0E0;color:#4B5563;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.hp-pt-btn-dark{flex:1;color:#fff;font-weight:500;background:linear-gradient(180deg,rgba(90,97,112,.92),rgba(53,59,71,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.14),0 8px 20px rgba(15,20,36,.36)}
+.hp-pt-btn-dark:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.14),0 4px 10px rgba(15,20,36,.3)}
+/* Wochenziel */
+.hp-pt-week{position:absolute;left:16px;top:510px;width:382px;height:254px;padding:16px;transition:transform 420ms var(--e)}
+.hp-pt-bars{display:flex;gap:6px;margin-top:12px;height:14px;align-items:center}
+.hp-pt-bar{position:relative;width:107px;height:8px;border-radius:999px;background:rgba(255,255,255,.4);overflow:hidden}
+.hp-pt-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:999px;transform:scaleX(0);transform-origin:0 50%;transition:transform 600ms var(--e)}
+.hp-pt-days{display:flex;gap:8px;margin-top:12px}
+.hp-pt-day{width:41px;height:60px;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px;font-size:12px;line-height:16px;color:#4B5563}
+.hp-pt-dot{position:relative;width:28px;height:28px;border-radius:50%;background:#FFFFFF;overflow:hidden;flex:0 0 auto}
+.hp-pt-dot svg.hp-pt-ring{position:absolute;inset:0;transition:opacity 300ms ease}
+.hp-pt-dot .hp-pt-level{position:absolute;left:0;right:0;bottom:0;height:0;transition:height 600ms var(--e)}
+.hp-pt-dot .hp-pt-tick{position:absolute;left:9px;top:11px;opacity:0;transition:opacity 260ms ease 300ms}
+.hp-pt-dot[data-fill] svg.hp-pt-ring{opacity:0}
+.hp-pt-dot[data-fill]{box-shadow:inset 0 0 0 1px rgba(75,85,99,.3)}
+.hp-pt-dot[data-fill] .hp-pt-tick{opacity:1}
+.hp-pt-dot[data-fill="kurz"] .hp-pt-level{height:9px}
+.hp-pt-dot[data-fill="standard"] .hp-pt-level{height:20px}
+.hp-pt-dot[data-fill="komplett"] .hp-pt-level{height:28px}
+.hp-pt-g-kurz{background:linear-gradient(180deg,#A3AAB6,#8A93A1)}
+.hp-pt-g-standard{background:linear-gradient(180deg,#7D8594,#5D6575)}
+.hp-pt-g-komplett{background:linear-gradient(180deg,#5A6170,#353B47)}
+.hp-pt-legend{display:flex;gap:16px;margin-top:12px;font-size:11px;line-height:14px;color:#4B5563}
+.hp-pt-legend span{display:flex;align-items:center;gap:6px}
+.hp-pt-ldot{position:relative;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 1px #4B5563;overflow:hidden}
+.hp-pt-ldot i{position:absolute;left:0;right:0;bottom:0;display:block}
+/* Navigation */
+.hp-pt-navwrap{position:absolute;left:0;top:774px;width:414px;height:122px;transition:transform 420ms var(--e)}
+.hp-pt-navzone{position:absolute;inset:0;background:linear-gradient(180deg,rgba(249,250,251,.05),rgba(249,250,251,.55) 50%,rgba(249,250,251,.85));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 40%);mask-image:linear-gradient(180deg,transparent,#000 40%)}
+.hp-pt-nav{position:absolute;left:22px;top:16px;width:370px;height:72px;border-radius:999px;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.hp-pt-navsel{position:absolute;left:5px;top:5px;width:94px;height:60px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12)}
+.hp-pt-navitem{position:absolute;top:6px;width:94px;height:58px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:16px;color:#4B5563}
+.hp-pt-navitem[aria-current="page"]{color:#111827;font-weight:700}
+/* Liste */
+.hp-pt-list{position:absolute;inset:0;pointer-events:none}
+.hp-pt[data-screen="list"] .hp-pt-list{pointer-events:auto}
+.hp-pt-back{position:absolute;left:34px;top:43px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(69,89,61,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;opacity:0;transform:translateX(-12px);transition:opacity 220ms ease,transform 380ms var(--e)}
+.hp-pt[data-screen="list"] .hp-pt-back{opacity:1;transform:none;transition-delay:180ms}
+.hp-pt-back:active{transform:scale(.94) !important}
+.hp-pt-scroll{position:absolute;left:0;top:263px;width:414px;bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14px);mask-image:linear-gradient(180deg,transparent 0,#000 14px)}
+.hp-pt-scroll::-webkit-scrollbar{display:none}
+.hp-pt-groups{padding:0 16px 150px;display:flex;flex-direction:column;gap:20px}
+.hp-pt-sec{opacity:0;transform:translateY(26px);transition:opacity 220ms ease,transform 420ms var(--e)}
+.hp-pt[data-screen="list"] .hp-pt-sec{opacity:1;transform:none}
+.hp-pt[data-screen="list"] .hp-pt-sec:nth-child(1){transition-delay:200ms}
+.hp-pt[data-screen="list"] .hp-pt-sec:nth-child(2){transition-delay:260ms}
+.hp-pt[data-screen="list"] .hp-pt-sec:nth-child(3){transition-delay:320ms}
+.hp-pt-sectitle{height:44px;display:flex;align-items:center;font-size:14px;line-height:20px;font-weight:700;color:#4B5563}
+.hp-pt-stack{display:flex;flex-direction:column;gap:8px}
+.hp-pt-ex{position:relative;border-radius:24px;padding:12px 4px 12px 12px;transition:background-color 320ms ease,border-color 320ms ease,box-shadow 320ms ease}
+.hp-pt-exhead{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.hp-pt-thumb{width:56px;height:56px;border-radius:16px;background:#E5E7EB;flex:0 0 auto;transition:background-color 320ms ease}
+.hp-pt-extext{flex:1;display:flex;flex-direction:column;gap:4px}
+.hp-pt-exname{font-size:16px;line-height:24px;font-weight:700;color:#111827;transition:color 320ms ease}
+.hp-pt-exsub{font-size:14px;line-height:20px;color:#4B5563;transition:color 320ms ease}
+.hp-pt-chev{width:44px;height:44px;display:flex;align-items:center;justify-content:center;transition:transform 380ms var(--e)}
+.hp-pt-ex[data-open="1"] .hp-pt-chev{transform:rotate(180deg)}
+.hp-pt[data-unit="5"] .hp-pt-ex:not([data-in~="5"]),.hp-pt[data-unit="10"] .hp-pt-ex:not([data-in~="10"]),.hp-pt[data-unit="15"] .hp-pt-ex:not([data-in~="15"]){background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.6);box-shadow:0 6px 20px rgba(69,89,61,.04)}
+.hp-pt[data-unit="5"] .hp-pt-ex:not([data-in~="5"]) .hp-pt-thumb,.hp-pt[data-unit="10"] .hp-pt-ex:not([data-in~="10"]) .hp-pt-thumb,.hp-pt[data-unit="15"] .hp-pt-ex:not([data-in~="15"]) .hp-pt-thumb{background:#F3F4F6}
+.hp-pt[data-unit="5"] .hp-pt-ex:not([data-in~="5"]) .hp-pt-exname,.hp-pt[data-unit="10"] .hp-pt-ex:not([data-in~="10"]) .hp-pt-exname,.hp-pt[data-unit="15"] .hp-pt-ex:not([data-in~="15"]) .hp-pt-exname{color:#A3A8B0}
+.hp-pt[data-unit="5"] .hp-pt-ex:not([data-in~="5"]) .hp-pt-exsub,.hp-pt[data-unit="10"] .hp-pt-ex:not([data-in~="10"]) .hp-pt-exsub,.hp-pt[data-unit="15"] .hp-pt-ex:not([data-in~="15"]) .hp-pt-exsub{color:#A3A8B0}
+.hp-pt-exmore{display:grid;grid-template-rows:0fr;transition:grid-template-rows 420ms var(--e)}
+.hp-pt-ex[data-open="1"] .hp-pt-exmore{grid-template-rows:1fr}
+.hp-pt-exmore > div{overflow:hidden;min-height:0}
+.hp-pt-exbody{padding:12px 8px 0 0;font-size:14px;line-height:20px;color:#1F2937;opacity:0;transition:opacity 240ms ease}
+.hp-pt-ex[data-open="1"] .hp-pt-exbody{opacity:1;transition-delay:120ms}
+.hp-pt-exbody p{margin:0 0 10px}
+.hp-pt-exbody ol{margin:0 0 10px;padding-left:20px}
+.hp-pt-exbody li{margin-bottom:4px}
+.hp-pt-cat{display:inline-block;height:26px;padding:5px 12px;border-radius:999px;background:#F3F4F6;font-size:12px;line-height:16px;color:#4B5563;margin-bottom:10px}
+.hp-pt-exbtn{display:flex;justify-content:flex-end;padding:6px 4px 4px 0}
+.hp-pt-exbtn .hp-pt-btn{height:44px;padding:0 28px;font-size:14px;flex:0 0 auto}
+.hp-pt-action{position:absolute;left:0;bottom:0;width:414px;height:122px;padding:32px 34px 34px;background:linear-gradient(180deg,rgba(242,241,234,0),rgba(242,241,234,.9) 45%,rgba(242,241,234,.96));transform:translateY(130px);transition:transform 440ms var(--e)}
+.hp-pt[data-screen="list"] .hp-pt-action{transform:none;transition-delay:240ms}
+.hp-pt-action .hp-pt-btn{width:100%}
+
+/* ===== Übungsablauf ===== */
+.hp-pt-flow{position:absolute;inset:0;z-index:10;background:#F3F4F6;transform:translateX(100%);transition:transform 460ms var(--e);overflow:hidden}
+.hp-pt[data-flow="1"] .hp-pt-flow{transform:none}
+.hp-pt[data-flow="1"] .hp-pt-card,.hp-pt[data-flow="1"] .hp-pt-dash,.hp-pt[data-flow="1"] .hp-pt-list{transform:translateX(-80px);opacity:.4;transition:transform 460ms var(--e),opacity 460ms ease}
+.hp-pt-flowbg{position:absolute;inset:0;pointer-events:none}
+.hp-pt-pane{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 320ms ease,transform 420ms var(--e);transform:scale(.985)}
+.hp-pt[data-screen="ex"] .hp-pt-pane-ex,.hp-pt[data-screen="pause"] .hp-pt-pane-pause,.hp-pt[data-screen="trans"] .hp-pt-pane-trans{opacity:1;pointer-events:auto;transform:none;transition-delay:80ms}
+.hp-pt-roundbtn{position:absolute;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.85);box-shadow:0 4px 14px rgba(69,89,61,.06);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:center;z-index:3;transition:transform 160ms ease,opacity 260ms ease}
+.hp-pt-roundbtn:active{transform:scale(.94)}
+.hp-pt:not([data-screen="ex"]) .hp-pt-close{opacity:0;pointer-events:none}
+/* Stepper */
+.hp-pt-stepwrap{position:absolute;left:34px;top:106px;width:346px;height:28px;z-index:3}
+.hp-pt-stepper{position:absolute;inset:0;display:flex;gap:8px}
+.hp-pt:not([data-unit="5"]) .hp-pt-stepper[data-for="5"],.hp-pt:not([data-unit="10"]) .hp-pt-stepper[data-for="10"],.hp-pt:not([data-unit="15"]) .hp-pt-stepper[data-for="15"]{display:none}
+.hp-pt-phase{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hp-pt-phlabel{font-size:12px;line-height:16px;color:#4B5563;white-space:nowrap;transition:color 300ms ease}
+.hp-pt-phase[data-cur="1"] .hp-pt-phlabel{color:#111827;font-weight:700}
+.hp-pt-segs{display:flex;gap:4px}
+.hp-pt-seg{position:relative;flex:1;height:6px;border-radius:3px;background:rgba(17,24,39,.06);transition:box-shadow 400ms ease}
+.hp-pt-seg::before{content:"";position:absolute;inset:0;border-radius:3px;background:var(--g);opacity:.28;transition:opacity 400ms ease}
+.hp-pt-seg[data-st="done"]::before,.hp-pt-seg[data-st="cur"]::before{opacity:1}
+.hp-pt-seg[data-st="cur"]{box-shadow:0 3px 12px var(--glow)}
+/* Übung */
+.hp-pt-figure{position:absolute;transition:opacity 300ms ease,transform 500ms var(--e)}
+.hp-pt-figure[data-swap="1"]{opacity:0;transform:translateY(10px)}
+.hp-pt-shadow i{position:absolute;border-radius:50%}
+.hp-pt-shadow{transition:opacity 300ms ease}
+.hp-pt-shadow[data-off="1"]{opacity:0}
+.hp-pt-hold{position:absolute;right:34px;height:44px;z-index:2}
+.hp-pt-holdbtn{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:10px;height:44px;width:44px;padding:0 12px;border-radius:22px;background:#FFFFFF;border:1px solid #FFFFFF;box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),0 2px 4px rgba(0,0,0,.06),0 8px 24px rgba(30,36,51,.18);overflow:hidden;transition:width 380ms var(--e),transform 160ms ease}
+.hp-pt-hold[data-st="offen"] .hp-pt-holdbtn,.hp-pt-hold[data-st="halten"] .hp-pt-holdbtn,.hp-pt-hold[data-st="fertig"] .hp-pt-holdbtn{width:240px}
+.hp-pt-holdfill{position:absolute;left:0;top:0;bottom:0;width:100%;background:linear-gradient(90deg,rgba(90,97,112,.34),rgba(53,59,71,.46));transform:scaleX(0);transform-origin:0 50%}
+.hp-pt-holdtext{position:relative;display:flex;flex-direction:column;align-items:flex-start;white-space:nowrap;opacity:0;transform:translateX(8px);transition:opacity 200ms ease,transform 300ms var(--e)}
+.hp-pt-hold[data-st="offen"] .hp-pt-holdtext,.hp-pt-hold[data-st="halten"] .hp-pt-holdtext,.hp-pt-hold[data-st="fertig"] .hp-pt-holdtext{opacity:1;transform:none;transition-delay:120ms}
+.hp-pt-holdtext b{font-size:14px;line-height:17px;font-weight:600;color:#111827}
+.hp-pt-holdtext small{font-size:11px;line-height:13px;color:#4B5563;margin-top:1px}
+.hp-pt-holdicon{position:relative;flex:0 0 20px;width:20px;height:20px;display:flex}
+.hp-pt-panel{position:absolute;left:0;top:631px;width:414px;height:265px;padding:20px 24px 32px;border-radius:36px 36px 0 0;background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.85);border-bottom:0;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);display:flex;flex-direction:column;gap:12px}
+.hp-pt-panelhead{display:flex;justify-content:space-between;align-items:center;height:20px;font-size:14px;line-height:20px;color:#4B5563}
+.hp-pt-exnum{font-weight:700}
+.hp-pt-sets{display:flex;align-items:center;gap:10px}
+.hp-pt-dots{display:flex;gap:5px;align-items:center}
+.hp-pt-dots i{display:block;width:8px;height:8px;border-radius:4px;background:rgba(17,24,39,.1);box-shadow:inset 0 1px 2px rgba(17,24,39,.12),0 1px 2px rgba(17,24,39,.06);transition:width 360ms var(--spring),background 300ms ease,box-shadow 300ms ease}
+.hp-pt-dots i[data-st="done"]{background:var(--pg);box-shadow:none}
+.hp-pt-dots i[data-st="cur"]{width:18px;background:var(--pg);box-shadow:0 2px 8px var(--pglow),inset 0 1px 1px rgba(255,255,255,.55)}
+.hp-pt-exname{margin:0;font-size:32px;line-height:40px;font-weight:400;letter-spacing:-.015em;color:#111827;white-space:nowrap}
+.hp-pt-orb{position:relative;align-self:center;width:120px;height:120px;border-radius:50%;margin-top:8px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 8px 20px rgba(0,0,0,.12);transition:transform 200ms ease}
+.hp-pt-orb:active{transform:scale(.96)}
+.hp-pt-orbfill,.hp-pt-borb{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#D9E3A8}
+.hp-pt-orbfill i,.hp-pt-borb i{position:absolute;border-radius:50%;filter:blur(18px);animation:hp-pt-drift 9s ease-in-out infinite alternate}
+.hp-pt-orbfill .b1,.hp-pt-borb .b1{left:1%;top:1%;width:69%;height:69%;background:rgba(240,220,90,.95)}
+.hp-pt-orbfill .b2,.hp-pt-borb .b2{left:7%;top:36%;width:65%;height:65%;background:rgba(101,191,243,.95);animation-duration:11s;animation-delay:-3s}
+.hp-pt-orbfill .b3,.hp-pt-borb .b3{left:33%;top:8%;width:65%;height:65%;background:rgba(206,218,153,.85);animation-duration:10s;animation-delay:-5s}
+.hp-pt-orbfill .b4,.hp-pt-borb .b4{left:8%;top:25%;width:50%;height:50%;background:rgba(143,211,192,.7);animation-duration:12s;animation-delay:-2s}
+.hp-pt-orbfill .b5,.hp-pt-borb .b5{left:15%;top:26%;width:35%;height:35%;background:rgba(232,184,102,.45);animation-duration:8s;animation-delay:-6s}
+@keyframes hp-pt-drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,-6%) scale(1.06)}100%{transform:translate(-6%,7%) scale(.96)}}
+.hp-pt-orbglass{position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.85)}
+.hp-pt-play{position:absolute;left:41px;top:41px;transition:opacity 220ms ease,transform 300ms var(--spring)}
+.hp-pt-num{position:absolute;left:0;right:0;top:27px;text-align:center;font-size:56px;line-height:66px;font-weight:300;letter-spacing:-.02em;color:#111827;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.8);transition:opacity 220ms ease,transform 320ms var(--spring)}
+.hp-pt-pausesym{position:absolute;left:52px;top:84px;width:16px;height:16px;display:flex;gap:4px;opacity:0;transition:opacity 200ms ease}
+.hp-pt-pausesym i{display:block;width:6px;height:16px;border-radius:3px;background:rgba(17,24,39,.6)}
+.hp-pt[data-run="run"] .hp-pt-play,.hp-pt[data-run="pause"] .hp-pt-play{opacity:0;transform:scale(.6)}
+.hp-pt[data-run="run"] .hp-pt-num,.hp-pt[data-run="pause"] .hp-pt-num{opacity:1;transform:none}
+.hp-pt[data-run="pause"] .hp-pt-num{transform:translateY(-8px)}
+.hp-pt[data-run="pause"] .hp-pt-pausesym{opacity:1}
+/* Pause */
+.hp-pt-ptitle{position:absolute;left:32px;top:188px;width:350px;text-align:center}
+.hp-pt-ptitle h2{margin:0;font-size:56px;line-height:64px;font-weight:500;letter-spacing:-.02em;color:#111827}
+.hp-pt-ptitle p{margin:0;font-size:16px;line-height:24px;color:#4B5563}
+.hp-pt-breath{position:absolute;left:67px;top:398px;width:280px;height:280px}
+.hp-pt-borb{inset:-30px;filter:blur(34px);background:#D9E3A8}
+.hp-pt-borb i{filter:blur(40px)}
+.hp-pt-bring{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.85)}
+.hp-pt-bpuls{position:absolute;left:0;top:0;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:scale(.679)}
+.hp-pt-bphase{position:absolute;left:107px;top:486px;width:200px;text-align:center;font-size:13px;line-height:20px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#4B5563}
+.hp-pt-bnum{position:absolute;left:127px;top:510px;width:160px;text-align:center;font-size:56px;line-height:64px;font-weight:300;letter-spacing:-.02em;color:#111827;font-variant-numeric:tabular-nums}
+.hp-pt-bstand{position:absolute;left:57px;top:768px;width:300px;text-align:center;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:20px;color:#4B5563}
+.hp-pt-bstand b{font-size:16px;line-height:24px;color:#111827}
+/* Übergang */
+.hp-pt-done{position:absolute;left:159px;top:296px;width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(90,97,112,.92),rgba(53,59,71,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 4px rgba(0,0,0,.14),0 8px 20px rgba(15,20,36,.36);transform:scale(.6);opacity:0;transition:transform 520ms var(--spring),opacity 260ms ease}
+.hp-pt-done path{stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset 420ms ease 280ms}
+.hp-pt[data-screen="trans"] .hp-pt-done{transform:none;opacity:1;transition-delay:120ms}
+.hp-pt[data-screen="trans"] .hp-pt-done path{stroke-dashoffset:0}
+.hp-pt-thead{position:absolute;left:24px;top:416px;width:366px;text-align:center}
+.hp-pt-thead h2{margin:0;font-size:24px;line-height:32px;font-weight:700;letter-spacing:-.01em;color:#111827}
+.hp-pt-thead p{margin:4px 0 0;font-size:14px;line-height:20px;color:#4B5563}
+.hp-pt-tnext{position:absolute;left:28px;top:536px;margin:0;font-size:16px;line-height:24px;font-weight:600;color:#111827}
+.hp-pt-tnext span{font-variant-numeric:tabular-nums}
+.hp-pt-tcard{position:absolute;left:16px;top:568px;width:382px;height:82px;padding:13px 4px 13px 13px;display:flex;align-items:center;gap:12px;overflow:hidden}
+.hp-pt-tfill{position:absolute;inset:0;background:linear-gradient(90deg,#FF8F8E,#FFAB7C,#FFC969,#FFE459,#E0DE7A,#8BC6CE,#5BBAFA,#6FCFCB,#86E98F,#91F377);clip-path:inset(0 100% 0 0 round 24px)}
+.hp-pt-tcard .hp-pt-thumb,.hp-pt-tcard .hp-pt-extext{position:relative}
+.hp-pt-exname2{font-size:16px;line-height:24px;font-weight:700;color:#111827}
+.hp-pt-tbtn{position:absolute;left:34px;top:806px;width:346px}
+.hp-pt-tbtn .hp-pt-btn{width:100%;letter-spacing:.012em}
+/* Dialog */
+.hp-pt-scrim{position:absolute;inset:0;z-index:30;background:rgba(17,24,39,.28);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 240ms ease}
+.hp-pt-scrim[data-open="1"]{opacity:1;pointer-events:auto}
+.hp-pt-dialog{position:relative;width:366px;padding:25px 25px 29px;display:flex;flex-direction:column;gap:0;background:rgba(255,255,255,.82);transform:translateY(16px) scale(.97);transition:transform 360ms var(--spring)}
+.hp-pt-scrim[data-open="1"] .hp-pt-dialog{transform:none}
+.hp-pt-dialog h2{margin:0;font-size:20px;line-height:28px;font-weight:700;color:#111827}
+.hp-pt-dialog p{margin:12px 0 0;font-size:14px;line-height:20px;color:#111827}
+.hp-pt-dlgbtns{display:flex;justify-content:flex-end;gap:12px;margin-top:32px}
+.hp-pt-dlgbtns .hp-pt-btn{flex:0 0 auto;height:44px;padding:0 20px;font-size:14px;font-weight:700}
+.hp-pt-btn-sec{background:#F3F4F6;border:1px solid #DFE0E0;color:#4B5563}
+.hp-pt-dlgx{position:absolute;right:12px;top:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+/* Hinweis während des Baus */
+.hp-pt-toast{position:absolute;left:50%;bottom:118px;transform:translate(-50%,16px);padding:10px 16px;border-radius:999px;background:rgba(17,24,39,.88);color:#fff;font-size:13px;line-height:18px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 220ms ease,transform 320ms var(--e);z-index:20}
+.hp-pt-toast[data-show="1"]{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){.hp-pt *,.hp-pt{transition-duration:1ms !important;transition-delay:0ms !important}}
+</style>
+
+<div class="hp-pt" data-hp-pt="1" data-screen="dash" data-unit="10" data-flow="0" data-run="ready" data-speed="demo" role="region" aria-label="Klickbarer Prototyp der Healphy-App">
+
+<!-- Hintergrund Dashboard -->
+<div class="hp-pt-bg" aria-hidden="true">
+<span class="hp-pt-blob" style="left: 133px; top: -119px; width: 157px; height: 455px; background: rgba(242,225,90,0.18)"></span>
+<span class="hp-pt-blob" style="left: 120px; top: 590px; width: 400px; height: 400px; background: rgba(124,191,238,0.16)"></span>
+<span class="hp-pt-blob" style="left: -110px; top: 640px; width: 280px; height: 280px; background: rgba(143,212,192,0.12)"></span>
+</div>
+<!-- Hintergrund Liste -->
+<div class="hp-pt-bg hp-pt-bg-list" aria-hidden="true">
+<span class="hp-pt-blob" style="left: -120px; top: 300px; width: 320px; height: 320px; background: rgba(242,225,90,0.15)"></span>
+<span class="hp-pt-blob" style="left: 220px; top: 470px; width: 300px; height: 300px; background: rgba(124,191,238,0.15)"></span>
+<span class="hp-pt-blob" style="left: -50px; top: 690px; width: 260px; height: 260px; background: rgba(143,212,192,0.15)"></span>
+</div>
+
+<!-- ===== Screen: Dashboard ===== -->
+<div class="hp-pt-dash hp-pt-greet hp-pt-abs" style="left: 32px; top: 60px; width: 350px">
+<h1 style="margin: 0; font-size: 24px; line-height: 32px; font-weight: 700">Hallo Laura,</h1>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 24px">Welche Einheit passt dir heute am besten?</p>
+</div>
+
+<section class="hp-pt-dash hp-pt-week hp-pt-glass" aria-label="Dein Training diese Woche">
+<h2 style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: #4B5563">Dein Training diese Woche</h2>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 24px; font-weight: 700">Starte in deine erste Einheit</p>
+<div class="hp-pt-bars" aria-hidden="true"><span class="hp-pt-bar"><i></i></span><span class="hp-pt-bar"><i></i></span><span class="hp-pt-bar"><i></i></span></div>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 20px; color: #4B5563; white-space: nowrap; letter-spacing: -0.15px">Du hast noch drei Einheiten offen. Es ist noch alles drin!</p>
+<div class="hp-pt-days" aria-hidden="true">
+<div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>M</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>D</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>M</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>D</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>F</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>S</div><div class="hp-pt-day"><span class="hp-pt-dot"><svg class="hp-pt-ring" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13.5" fill="none" stroke="rgba(75,85,99,0.4)" stroke-width="1" stroke-dasharray="2 2.6"></circle></svg><span class="hp-pt-level"></span><svg class="hp-pt-tick" width="10" height="8" viewBox="-0.5 -0.5 10 8" aria-hidden="true"><path d="M0 3.6 L3.1 6.6 L9 0" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>S</div>
+</div>
+<div class="hp-pt-legend">
+<span><i class="hp-pt-ldot"><i class="hp-pt-g-kurz" style="height: 5px"></i></i>Kurz</span>
+<span><i class="hp-pt-ldot"><i class="hp-pt-g-standard" style="height: 10px"></i></i>Standard</span>
+<span><i class="hp-pt-ldot"><i class="hp-pt-g-komplett" style="height: 14px"></i></i>Komplett</span>
+</div>
+</section>
+
+<!-- ===== Screen: Übungsliste ===== -->
+<div class="hp-pt-list">
+<div class="hp-pt-scroll" data-hp-pt-scroll="1">
+<div class="hp-pt-groups">
+<section class="hp-pt-sec" aria-label="Warm-Up">
+<h3 class="hp-pt-sectitle" style="margin: 0">Warm-Up</h3>
+<div class="hp-pt-stack">
+<div class="hp-pt-ex hp-pt-glass" data-in="10 15" data-hp-pt-ex="pendeln">
+<button class="hp-pt-exhead" type="button" aria-expanded="false" data-h-click="toggleEx">
+<span class="hp-pt-thumb"></span>
+<span class="hp-pt-extext"><span class="hp-pt-exname">Pendeln</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span>
+<span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span>
+</button>
+<div class="hp-pt-exmore"><div><div class="hp-pt-exbody">
+<span class="hp-pt-cat">Mobilisierung</span>
+<p><strong>Wofür:</strong> Lockert die Schulter und bereitet sie auf die anderen Übungen vor.</p>
+<p style="margin-bottom: 4px"><strong>So geht's</strong></p>
+<ol>
+<li>Leicht nach vorn beugen, mit der gesunden Hand auf Tisch oder Stuhllehne abstützen.</li>
+<li>Den betroffenen Arm locker hängen lassen. Er macht nichts von allein.</li>
+<li>Mit dem Oberkörper leicht schaukeln, sodass der Arm mitschwingt – kleine Kreise und vor und zurück im Wechsel.</li>
+</ol>
+<p><strong>Achte darauf</strong> Der Arm bleibt entspannt. Wenn die Schulter arbeitet, ist die Bewegung zu groß.</p>
+<p><strong>Schmerz</strong> Ziehen und Spannung sind okay. Stechender Schmerz nicht – dann aufhören und beim nächsten Termin ansprechen.</p>
+<div class="hp-pt-exbtn"><button class="hp-pt-btn hp-pt-btn-dark" type="button" data-hp-pt-soon="Videoanleitung folgt in Etappe 4" data-h-click="soon">Anleitungsvideo</button></div>
+</div></div></div>
+</div>
+<div class="hp-pt-ex hp-pt-glass" data-in="15">
+<div class="hp-pt-exhead"><span class="hp-pt-thumb"></span><span class="hp-pt-extext"><span class="hp-pt-exname">Armkreisen</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span><span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</div>
+</div>
+</section>
+<section class="hp-pt-sec" aria-label="Hauptteil">
+<h3 class="hp-pt-sectitle" style="margin: 0">Hauptteil</h3>
+<div class="hp-pt-stack">
+<div class="hp-pt-ex hp-pt-glass" data-in="5 10 15">
+<div class="hp-pt-exhead"><span class="hp-pt-thumb"></span><span class="hp-pt-extext"><span class="hp-pt-exname">Rotation im Ellenbogen</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span><span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</div>
+<div class="hp-pt-ex hp-pt-glass" data-in="5 10 15">
+<div class="hp-pt-exhead"><span class="hp-pt-thumb"></span><span class="hp-pt-extext"><span class="hp-pt-exname">Butterfly</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span><span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</div>
+</div>
+</section>
+<section class="hp-pt-sec" aria-label="Cooldown">
+<h3 class="hp-pt-sectitle" style="margin: 0">Cooldown</h3>
+<div class="hp-pt-stack">
+<div class="hp-pt-ex hp-pt-glass" data-in="15">
+<div class="hp-pt-exhead"><span class="hp-pt-thumb"></span><span class="hp-pt-extext"><span class="hp-pt-exname">Brustdehnung</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span><span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</div>
+<div class="hp-pt-ex hp-pt-glass" data-in="10 15">
+<div class="hp-pt-exhead"><span class="hp-pt-thumb"></span><span class="hp-pt-extext"><span class="hp-pt-exname">Rückenentspannung</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span><span class="hp-pt-chev" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<button class="hp-pt-back" type="button" aria-label="Zurück zum Dashboard" data-hp-pt-go="dash" data-h-click="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
+<div class="hp-pt-action"><button class="hp-pt-btn hp-pt-btn-dark" type="button" data-h-click="startUnit">Einheit starten</button></div>
+</div>
+
+<!-- ===== Einheitskarte (gemeinsames Element) ===== -->
+<div class="hp-pt-card" aria-label="Einheit wählen">
+<div class="hp-pt-grad hp-pt-grad-5" aria-hidden="true"></div>
+<div class="hp-pt-grad hp-pt-grad-10" aria-hidden="true"></div>
+<div class="hp-pt-grad hp-pt-grad-15" aria-hidden="true"></div>
+<div class="hp-pt-ctrl" role="group" aria-label="Dauer">
+<span class="hp-pt-pill" aria-hidden="true"></span>
+<button class="hp-pt-seg" type="button" style="left: 4px" data-pick="5" data-h-click="pick"><span>5 Min</span></button>
+<button class="hp-pt-seg" type="button" style="left: 117px" data-pick="10" data-h-click="pick"><span>10 Min</span></button>
+<button class="hp-pt-seg" type="button" style="left: 230px" data-pick="15" data-h-click="pick"><span>15 Min</span></button>
+</div>
+<div class="hp-pt-title">
+<span class="hp-pt-swap" data-u="5">Kurzeinheit</span>
+<span class="hp-pt-swap" data-u="10">Standardeinheit</span>
+<span class="hp-pt-swap" data-u="15">Komplette Einheit</span>
+</div>
+<span class="hp-pt-badge">Empfohlen</span>
+<div class="hp-pt-meta hp-pt-dashonly" style="top: 118px">
+<span class="hp-pt-swap" data-u="5">Die wichtigsten zwei Übungen für dich.</span>
+<span class="hp-pt-swap" data-u="10">Dein übliches Pensum.</span>
+<span class="hp-pt-swap" data-u="15">Alles, was dein Plan hergibt.</span>
+</div>
+<div class="hp-pt-meta hp-pt-dashonly" style="top: 142px">
+<span class="hp-pt-swap" data-u="5">kein Equipment</span>
+<span class="hp-pt-swap" data-u="10">Theraband</span>
+<span class="hp-pt-swap" data-u="15">Theraband · Stuhl</span>
+</div>
+<div class="hp-pt-row" aria-hidden="true">
+<span class="hp-pt-swap" data-u="5">2 Übungen</span><span class="hp-pt-swap" data-u="10">4 Übungen</span><span class="hp-pt-swap" data-u="15">6 Übungen</span>
+<span class="hp-pt-swap" data-u="5" style="left: 174px">kein Equipment</span><span class="hp-pt-swap" data-u="10" style="left: 174px">Theraband</span><span class="hp-pt-swap" data-u="15" style="left: 174px">Theraband und Stuhl</span>
+</div>
+<div class="hp-pt-chips hp-pt-dashonly">
+<div class="hp-pt-chiplabel"><span class="hp-pt-swap" data-u="5">2 Übungen:</span><span class="hp-pt-swap" data-u="10">4 Übungen:</span><span class="hp-pt-swap" data-u="15">6 Übungen:</span></div>
+<div class="hp-pt-chiprow">
+<span class="hp-pt-chip" data-in="10 15">Pendeln</span>
+<span class="hp-pt-chip" data-in="5 10 15">Rotation</span>
+<span class="hp-pt-chip" data-in="5 10 15">Butterfly</span>
+<span class="hp-pt-chip" data-in="10 15">Rückenentsp.</span>
+<span class="hp-pt-chip" data-in="15">Armkreisen</span>
+<span class="hp-pt-chip" data-in="15">Brustdehnung</span>
+</div>
+</div>
+<div class="hp-pt-btns hp-pt-dashonly">
+<button class="hp-pt-btn hp-pt-btn-light" type="button" data-hp-pt-go="list" data-h-click="go">Einheit ansehen</button>
+<button class="hp-pt-btn hp-pt-btn-dark" type="button" data-h-click="startUnit">Einheit starten</button>
+</div>
+</div>
+
+<!-- ===== Navigation ===== -->
+<div class="hp-pt-dash hp-pt-navwrap">
+<div class="hp-pt-navzone" aria-hidden="true"></div>
+<nav class="hp-pt-nav" aria-label="Hauptnavigation">
+<span class="hp-pt-navsel" aria-hidden="true"></span>
+<button class="hp-pt-navitem" type="button" style="left: 6px" aria-current="page">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#19191B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.2 12 3.8l8 6.4V19a1.8 1.8 0 0 1-1.8 1.8H15v-5.2a1.4 1.4 0 0 0-1.4-1.4h-3.2A1.4 1.4 0 0 0 9 15.6v5.2H5.8A1.8 1.8 0 0 1 4 19z"></path></svg>
+<span>Home</span></button>
+<button class="hp-pt-navitem" type="button" style="left: 138px" data-hp-pt-soon="Fortschritt folgt in Etappe 4" data-h-click="soon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#19191B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M6.5 15.5 11 11l3 3 6-6.5"></path></svg>
+<span>Fortschritt</span></button>
+<button class="hp-pt-navitem" type="button" style="left: 269px" data-hp-pt-soon="Profil folgt in Etappe 4" data-h-click="soon">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#61646B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 20.2c0-3.2 3.4-4.9 7.5-4.9s7.5 1.7 7.5 4.9"></path></svg>
+<span>Profil</span></button>
+</nav>
+</div>
+
+
+<!-- ===== Übungsablauf (Übung, Pause, Übergang) ===== -->
+<div class="hp-pt-flow" aria-hidden="true" data-hp-pt-flow="1">
+<div class="hp-pt-flowbg" aria-hidden="true">
+<span class="hp-pt-blob" style="left: 200px; top: 108px; width: 330px; height: 300px; background: rgba(242,225,90,0.16); filter: blur(100px)"></span>
+<span class="hp-pt-blob" style="left: -130px; top: 618px; width: 420px; height: 320px; background: rgba(124,191,238,0.3); filter: blur(100px)"></span>
+</div>
+
+<!-- Übung -->
+<div class="hp-pt-pane hp-pt-pane-ex">
+<span class="hp-pt-shadow" data-hp-pt-shadow="1" aria-hidden="true"><i style="left: 99px; top: 581px; width: 217px; height: 36px; background: rgba(17,24,39,0.08); filter: blur(14px)"></i><i style="left: 130px; top: 588px; width: 154px; height: 22px; background: rgba(17,24,39,0.18); filter: blur(8px)"></i></span>
+<img class="hp-pt-figure" data-hp-pt-fig="1" src="assets/bfc5cc4efcf9c88d1e24be23098e0844.png" alt="Illustration der Übung" style="left: 15px; top: 133px; width: 343px; height: 514px">
+<div class="hp-pt-hold" data-hp-pt-hold="skip" data-st="klein" style="top: 166px">
+<button class="hp-pt-holdbtn" type="button" aria-label="Übung überspringen – zum Bestätigen halten" data-h-click="holdClick" data-h-pointerdown="holdDown" data-h-pointerup="holdUp" data-h-pointerleave="holdUp" data-h-pointercancel="holdUp">
+<span class="hp-pt-holdfill" aria-hidden="true"></span>
+<span class="hp-pt-holdtext" aria-hidden="true"><b>Übung überspringen</b><small>Zum Bestätigen halten</small></span>
+<span class="hp-pt-holdicon"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5v11l7-5.5zM10.5 4.5v11l7-5.5z" fill="#111827"></path></svg></span>
+</button></div>
+<div class="hp-pt-hold" data-hp-pt-hold="repeat" data-st="klein" style="top: 220px">
+<button class="hp-pt-holdbtn" type="button" aria-label="Übung wiederholen – zum Bestätigen halten" data-h-click="holdClick" data-h-pointerdown="holdDown" data-h-pointerup="holdUp" data-h-pointerleave="holdUp" data-h-pointercancel="holdUp">
+<span class="hp-pt-holdfill" aria-hidden="true"></span>
+<span class="hp-pt-holdtext" aria-hidden="true"><b>Übung wiederholen</b><small>Zum Bestätigen halten</small></span>
+<span class="hp-pt-holdicon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 8.2A6.2 6.2 0 1 1 4 11.6"></path><path d="M3.6 3.8v4.6h4.6"></path></svg></span>
+</button></div>
+<section class="hp-pt-panel" aria-label="Übung">
+<div class="hp-pt-panelhead">
+<span class="hp-pt-exnum" data-hp-pt-exnum="1">Übung 1 von 4</span>
+<span class="hp-pt-sets"><span data-hp-pt-settxt="1">Durchgang 1 von 3</span><span class="hp-pt-dots"><i data-d="1"></i><i data-d="2"></i><i data-d="3"></i></span></span>
+</div>
+<h2 class="hp-pt-exname" data-hp-pt-exname="1">Pendeln</h2>
+<button class="hp-pt-orb" type="button" data-hp-pt-orbbtn="1" aria-label="Übung starten" data-h-click="orbTap">
+<span class="hp-pt-orbfill" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></span>
+<span class="hp-pt-orbglass" aria-hidden="true"></span>
+<svg class="hp-pt-play" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M12 8.5v21l17-10.5z" fill="none" stroke="#111827" stroke-width="2" stroke-linejoin="round"></path></svg>
+<span class="hp-pt-num" data-hp-pt-num="1" aria-hidden="true">45</span>
+<span class="hp-pt-pausesym" aria-hidden="true"><i></i><i></i></span>
+</button>
+</section>
+</div>
+
+<!-- Pause -->
+<div class="hp-pt-pane hp-pt-pane-pause">
+<div class="hp-pt-ptitle"><h2>Pause</h2><p>Atme mit, wenn du magst<br>4 Sekunden ein · 6 Sekunden aus</p></div>
+<div class="hp-pt-breath" aria-hidden="true">
+<span class="hp-pt-borb"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i><i class="b5"></i></span>
+<span class="hp-pt-bring"></span>
+<span class="hp-pt-bpuls" data-hp-pt-puls="1"></span>
+</div>
+<span class="hp-pt-bphase" data-hp-pt-bphase="1">Einatmen</span>
+<span class="hp-pt-bnum" data-hp-pt-bnum="1" role="timer" aria-label="Pause, verbleibende Sekunden">30</span>
+<div class="hp-pt-bstand"><b data-hp-pt-pname="1">Pendeln</b><span data-hp-pt-pinfo="1">Übung 1 von 4 · Durchgang 2 von 3</span></div>
+</div>
+
+<!-- Übergang -->
+<div class="hp-pt-pane hp-pt-pane-trans">
+<span class="hp-pt-done"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 25.5 20.3 33 35 15.5"></path></svg></span>
+<div class="hp-pt-thead"><h2 data-hp-pt-tname="1">Pendeln geschafft</h2><p data-hp-pt-tsub="1">Warm-Up abgeschlossen</p></div>
+<p class="hp-pt-tnext">Weiter geht's in <span data-hp-pt-tcount="1">10</span></p>
+<div class="hp-pt-tcard hp-pt-glass">
+<span class="hp-pt-tfill" data-hp-pt-tfill="1" aria-hidden="true"></span>
+<span class="hp-pt-thumb"></span>
+<span class="hp-pt-extext"><span class="hp-pt-exname2" data-hp-pt-tnextname="1">Rotation im Ellenbogen</span><span class="hp-pt-exsub">45 Sek · 3 Durchgänge</span></span>
+</div>
+<div class="hp-pt-tbtn"><button class="hp-pt-btn hp-pt-btn-dark" type="button" data-h-click="nextEx">Nächste Übung</button></div>
+</div>
+
+<!-- Kopf: Navigation + Stepper (bleibt stehen) -->
+<button class="hp-pt-roundbtn" type="button" style="left: 34px; top: 48px" aria-label="Zurück" data-h-click="askEnd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg></button>
+<button class="hp-pt-roundbtn hp-pt-close" type="button" style="left: 336px; top: 48px" aria-label="Einheit beenden" data-h-click="askEnd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<div class="hp-pt-stepwrap">
+<div class="hp-pt-stepper" data-for="5"><div class="hp-pt-phase" style="flex: 2 1 0" data-ph="H"><span class="hp-pt-phlabel">Hauptteil</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="0" style="--g: linear-gradient(90deg, #FFA878, #FFCC64); --glow: rgba(255,185,114,.55)"></span><span class="hp-pt-seg" data-i="1" style="--g: linear-gradient(90deg, #FFCC64, #E0DE72); --glow: rgba(255,185,114,.55)"></span></span></div></div>
+<div class="hp-pt-stepper" data-for="10"><div class="hp-pt-phase" style="flex: 1 1 0" data-ph="W"><span class="hp-pt-phlabel">Warm-Up</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="0" style="--g: linear-gradient(90deg, #FF8A8A, #FFAA78); --glow: rgba(255,155,132,.55)"></span></span></div><div class="hp-pt-phase" style="flex: 2 1 0" data-ph="H"><span class="hp-pt-phlabel">Hauptteil</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="1" style="--g: linear-gradient(90deg, #FFA878, #FFCC64); --glow: rgba(255,185,114,.55)"></span><span class="hp-pt-seg" data-i="2" style="--g: linear-gradient(90deg, #FFCC64, #E0DE72); --glow: rgba(255,185,114,.55)"></span></span></div><div class="hp-pt-phase" style="flex: 1 1 0" data-ph="C"><span class="hp-pt-phlabel">Cooldown</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="3" style="--g: linear-gradient(90deg, #5BBAFA, #8AEC87); --glow: rgba(116,212,191,.55)"></span></span></div></div>
+<div class="hp-pt-stepper" data-for="15"><div class="hp-pt-phase" style="flex: 2 1 0" data-ph="W"><span class="hp-pt-phlabel">Warm-Up</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="0" style="--g: linear-gradient(90deg, #FF8A8A, #FF9A81); --glow: rgba(255,155,132,.55)"></span><span class="hp-pt-seg" data-i="1" style="--g: linear-gradient(90deg, #FF9A81, #FFAA78); --glow: rgba(255,155,132,.55)"></span></span></div><div class="hp-pt-phase" style="flex: 2 1 0" data-ph="H"><span class="hp-pt-phlabel">Hauptteil</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="2" style="--g: linear-gradient(90deg, #FFA878, #FFCC64); --glow: rgba(255,185,114,.55)"></span><span class="hp-pt-seg" data-i="3" style="--g: linear-gradient(90deg, #FFCC64, #E0DE72); --glow: rgba(255,185,114,.55)"></span></span></div><div class="hp-pt-phase" style="flex: 2 1 0" data-ph="C"><span class="hp-pt-phlabel">Cooldown</span><span class="hp-pt-segs"><span class="hp-pt-seg" data-i="4" style="--g: linear-gradient(90deg, #5BBAFA, #74D4BF); --glow: rgba(116,212,191,.55)"></span><span class="hp-pt-seg" data-i="5" style="--g: linear-gradient(90deg, #74D4BF, #8AEC87); --glow: rgba(116,212,191,.55)"></span></span></div></div>
+</div>
+</div>
+
+<!-- Dialog: Einheit beenden -->
+<div class="hp-pt-scrim" data-hp-pt-dialog="1" data-open="0">
+<div class="hp-pt-dialog hp-pt-glass" role="dialog" aria-modal="true" aria-labelledby="hp-pt-dlg-t">
+<h2 id="hp-pt-dlg-t">Einheit beenden</h2>
+<p>Du kommst zurück zum Start. Die Einheit kannst du dort fortsetzen, wo du aufgehört hast.</p>
+<div class="hp-pt-dlgbtns">
+<button class="hp-pt-btn hp-pt-btn-sec" type="button" data-h-click="closeDlg">Zurück</button>
+<button class="hp-pt-btn hp-pt-btn-dark" type="button" data-h-click="endUnit">Beenden</button>
+</div>
+<button class="hp-pt-dlgx" type="button" aria-label="Schließen" data-h-click="closeDlg"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+</div>
+</div>
+
+<div class="hp-pt-toast" role="status" aria-live="polite" data-hp-pt-toast="1"></div>
+</div>
+
+
+<script>
+/* Standalone-Shim: ersetzt die Claude-Design-Runtime (DCLogic) */
+class DCLogic{constructor(p){this.props=p||{}} setState(){} forceUpdate(){}}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this;
+    function root(e) { var t = e && e.currentTarget; return t && t.closest ? t.closest('[data-hp-pt]') : document.querySelector('[data-hp-pt]'); }
+    // Einheit wählen (5 / 10 / 15 Min)
+    this.pick = function (e) {
+      var r = root(e), u = e.currentTarget.getAttribute('data-pick');
+      if (!r || !u || r.getAttribute('data-unit') === u) return;
+      r.setAttribute('data-unit', u);
+      var segs = r.querySelectorAll('[data-pick]');
+      for (var i = 0; i < segs.length; i++) segs[i].setAttribute('aria-pressed', segs[i].getAttribute('data-pick') === u ? 'true' : 'false');
+    };
+    // Screenwechsel Dashboard <-> Übungsliste
+    this.go = function (e) {
+      var r = root(e), to = e.currentTarget.getAttribute('data-hp-pt-go');
+      if (!r || !to) return;
+      if (to === 'list') { var sc = r.querySelector('[data-hp-pt-scroll]'); if (sc) sc.scrollTop = 0; }
+      r.setAttribute('data-screen', to);
+      var f = r.querySelector(to === 'list' ? '.hp-pt-back' : '[data-hp-pt-go="list"]');
+      if (f) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (err) {} }, 480);
+    };
+    // Übungskarte aufklappen
+    this.toggleEx = function (e) {
+      var card = e.currentTarget.closest('[data-hp-pt-ex]'); if (!card) return;
+      var open = card.getAttribute('data-open') === '1';
+      card.setAttribute('data-open', open ? '0' : '1');
+      e.currentTarget.setAttribute('aria-expanded', open ? 'false' : 'true');
+    };
+
+    // ===== Übungsablauf =====
+    var FIG = {
+      pendeln: { name: 'Pendeln', src: 'assets/bfc5cc4efcf9c88d1e24be23098e0844.png', x: 15, y: 133, w: 343, h: 514, sh: 1 },
+      armkreisen: { name: 'Armkreisen', src: 'assets/a213e83e9bb99f7fd1ce088a73ab9d82.png', x: 36, y: 176, w: 343, h: 514, sh: 1 },
+      rotation: { name: 'Rotation im Ellenbogen', src: 'assets/c00522307f12c72291b7951b5adcc82c.png', x: 38, y: 149, w: 343, h: 514, sh: 1 },
+      butterfly: { name: 'Butterfly', src: 'assets/e470f5437c799827cc9b11e6e4604da3.png', x: 36, y: 75, w: 343, h: 514, sh: 0 },
+      brust: { name: 'Brustdehnung', src: 'assets/46d5459becd88885722b9c043a27fad3.png', x: 34, y: 153, w: 371, h: 494, sh: 1 },
+      ruecken: { name: 'Rückenentspannung', src: 'assets/3bec68f7527d5045e30ca5df98054aac.png', x: 21, y: 67, w: 373, h: 498, sh: 0 }
+    };
+    var PHN = { W: 'Warm-Up', H: 'Hauptteil', C: 'Cooldown' };
+    var PHG = { W: ['linear-gradient(90deg,#FF8A8A,#FFAA78)', 'rgba(255,155,132,.5)'], H: ['linear-gradient(90deg,#FFA878,#FFCC64)', 'rgba(255,185,114,.5)'], C: ['linear-gradient(90deg,#5BBAFA,#8AEC87)', 'rgba(116,212,191,.5)'] };
+    var PLAN = {
+      '5': [['H', 'rotation'], ['H', 'butterfly']],
+      '10': [['W', 'pendeln'], ['H', 'rotation'], ['H', 'butterfly'], ['C', 'ruecken']],
+      '15': [['W', 'pendeln'], ['W', 'armkreisen'], ['H', 'rotation'], ['H', 'butterfly'], ['C', 'brust'], ['C', 'ruecken']]
+    };
+    var SETS = 3;
+    function dur(r, kind) { var real = r.getAttribute('data-speed') === 'real'; return kind === 'ex' ? (real ? 45 : 8) : kind === 'pause' ? (real ? 30 : 10) : (real ? 10 : 5); }
+    function R() { return document.querySelector('[data-hp-pt]'); }
+    function qs(r, sel) { return r.querySelector(sel); }
+    function txt(el, v) { if (el && el.textContent !== v) el.textContent = v; }
+    self.S = null;
+    function paintEx(r, swapImg) {
+      var S = self.S, plan = PLAN[S.unit], cur = plan[S.i], f = FIG[cur[1]], n = plan.length;
+      txt(qs(r, '[data-hp-pt-exnum]'), 'Übung ' + (S.i + 1) + ' von ' + n);
+      txt(qs(r, '[data-hp-pt-exname]'), f.name);
+      txt(qs(r, '[data-hp-pt-settxt]'), 'Durchgang ' + S.set + ' von ' + SETS);
+      var dots = r.querySelectorAll('.hp-pt-dots i');
+      for (var d = 0; d < dots.length; d++) dots[d].setAttribute('data-st', d + 1 < S.set ? 'done' : d + 1 === S.set ? 'cur' : 'open');
+      var dw = qs(r, '.hp-pt-dots'); if (dw) { dw.style.setProperty('--pg', PHG[cur[0]][0]); dw.style.setProperty('--pglow', PHG[cur[0]][1]); }
+      var st = qs(r, '.hp-pt-stepper[data-for="' + S.unit + '"]');
+      if (st) {
+        var segs = st.querySelectorAll('.hp-pt-seg');
+        for (var k = 0; k < segs.length; k++) segs[k].setAttribute('data-st', k < S.i ? 'done' : k === S.i ? (r.getAttribute('data-screen') === 'trans' ? 'done' : 'cur') : 'open');
+        var phs = st.querySelectorAll('.hp-pt-phase');
+        for (var p = 0; p < phs.length; p++) phs[p].setAttribute('data-cur', phs[p].getAttribute('data-ph') === cur[0] ? '1' : '0');
+      }
+      var img = qs(r, '[data-hp-pt-fig]'), sh = qs(r, '[data-hp-pt-shadow]');
+      function place() { img.setAttribute('src', f.src); img.style.left = f.x + 'px'; img.style.top = f.y + 'px'; img.style.width = f.w + 'px'; img.style.height = f.h + 'px'; if (sh) sh.setAttribute('data-off', f.sh ? '0' : '1'); }
+      if (img && img.getAttribute('src') !== f.src) {
+        if (swapImg) { img.setAttribute('data-swap', '1'); setTimeout(function () { place(); requestAnimationFrame(function () { img.setAttribute('data-swap', '0'); }); }, 260); } else place();
+      } else if (sh) sh.setAttribute('data-off', f.sh ? '0' : '1');
+      var ob = qs(r, '[data-hp-pt-orbbtn]'); if (ob) ob.setAttribute('aria-label', S.run === 'run' ? 'Übung pausieren' : S.run === 'pause' ? 'Übung fortsetzen' : 'Übung starten');
+    }
+    function setScreen(r, sc) {
+      r.setAttribute('data-screen', sc);
+      var flow = sc === 'ex' || sc === 'pause' || sc === 'trans';
+      r.setAttribute('data-flow', flow ? '1' : '0');
+      var fl = qs(r, '[data-hp-pt-flow]'); if (fl) fl.setAttribute('aria-hidden', flow ? 'false' : 'true');
+    }
+    function setRun(r, v) { self.S.run = v; r.setAttribute('data-run', v); }
+    function toEx(r, autostart) {
+      self.S.t = 0; setRun(r, autostart ? 'run' : 'ready');
+      txt(qs(r, '[data-hp-pt-num]'), String(dur(r, 'ex')));
+      setScreen(r, 'ex'); paintEx(r, true);
+    }
+    function finishSet(r) {
+      var S = self.S, plan = PLAN[S.unit];
+      if (S.set < SETS) {
+        S.pt = 0; setRun(r, 'ready'); setScreen(r, 'pause');
+        txt(qs(r, '[data-hp-pt-pname]'), FIG[plan[S.i][1]].name);
+        txt(qs(r, '[data-hp-pt-pinfo]'), 'Übung ' + (S.i + 1) + ' von ' + plan.length + ' · Durchgang ' + (S.set + 1) + ' von ' + SETS);
+        paintEx(r, false);
+      } else finishExercise(r);
+    }
+    function finishExercise(r) {
+      var S = self.S, plan = PLAN[S.unit];
+      setRun(r, 'ready');
+      if (S.i >= plan.length - 1) { setScreen(r, 'dash'); self.S = null; self.soonMsg(r, 'Abschluss folgt in Etappe 3'); return; }
+      var cur = plan[S.i], nxt = plan[S.i + 1], last = plan.filter(function (x) { return x[0] === cur[0]; }).length;
+      var idxInPh = 0; for (var j = 0; j <= S.i; j++) if (plan[j][0] === cur[0]) idxInPh++;
+      txt(qs(r, '[data-hp-pt-tname]'), FIG[cur[1]].name + ' geschafft');
+      txt(qs(r, '[data-hp-pt-tsub]'), nxt[0] !== cur[0] || idxInPh === last ? PHN[cur[0]] + ' abgeschlossen' : 'Übung ' + (S.i + 1) + ' von ' + plan.length + ' erledigt');
+      txt(qs(r, '[data-hp-pt-tnextname]'), FIG[nxt[1]].name);
+      S.tt = 0; setScreen(r, 'trans'); paintEx(r, false);
+    }
+    this.startUnit = function (e) {
+      var r = R(); if (!r) return;
+      self.S = { unit: r.getAttribute('data-unit'), i: 0, set: 1, t: 0, pt: 0, tt: 0, run: 'ready', from: r.getAttribute('data-screen') };
+      toEx(r, false); self.last = performance.now();
+    };
+    this.orbTap = function () {
+      var r = R(); if (!r || !self.S) return;
+      setRun(r, self.S.run === 'run' ? 'pause' : 'run'); paintEx(r, false);
+    };
+    this.nextEx = function () {
+      var r = R(); if (!r || !self.S) return;
+      self.S.i++; self.S.set = 1; toEx(r, false);
+    };
+    this.askEnd = function () { var r = R(), d = r && qs(r, '[data-hp-pt-dialog]'); if (!d) return; self.wasRun = self.S && self.S.run === 'run'; if (self.wasRun) setRun(r, 'pause'); d.setAttribute('data-open', '1'); };
+    this.closeDlg = function () { var r = R(), d = r && qs(r, '[data-hp-pt-dialog]'); if (!d) return; d.setAttribute('data-open', '0'); if (self.wasRun && self.S) setRun(r, 'run'); self.wasRun = false; };
+    this.endUnit = function () { var r = R(), d = r && qs(r, '[data-hp-pt-dialog]'); if (d) d.setAttribute('data-open', '0'); var back = self.S && self.S.from === 'list' ? 'list' : 'dash'; self.S = null; self.wasRun = false; setRun(r, 'ready'); setScreen(r, back); };
+    // Halten zum Bestätigen (Überspringen / Wiederholen)
+    self.hold = null;
+    function holdEl(e) { return e.currentTarget.closest('[data-hp-pt-hold]'); }
+    function holdAct(r, kind) {
+      if (!self.S) return;
+      if (kind === 'skip') { if (self.S.i >= PLAN[self.S.unit].length - 1) finishExercise(r); else { self.S.i++; self.S.set = 1; toEx(r, false); } } else { self.S.t = 0; setRun(r, 'ready'); txt(qs(r, '[data-hp-pt-num]'), String(dur(r, 'ex'))); }
+    }
+    function collapse(w) { w.setAttribute('data-st', 'klein'); var f = w.querySelector('.hp-pt-holdfill'); if (f) f.style.transform = 'scaleX(0)'; }
+    this.holdClick = function (e) {
+      var w = holdEl(e); if (!w) return;
+      var st = w.getAttribute('data-st');
+      if (e.detail === 0) { if (st === 'klein') w.setAttribute('data-st', 'offen'); else { collapse(w); holdAct(R(), w.getAttribute('data-hp-pt-hold')); } return; }
+      if (st === 'klein') { w.setAttribute('data-st', 'offen'); clearTimeout(w._t); w._t = setTimeout(function () { if (w.getAttribute('data-st') === 'offen') collapse(w); }, 3500); }
+    };
+    this.holdDown = function (e) { var w = holdEl(e); if (!w || w.getAttribute('data-st') !== 'offen') return; clearTimeout(w._t); w.setAttribute('data-st', 'halten'); self.hold = { w: w, t0: performance.now() }; };
+    this.holdUp = function (e) {
+      var w = holdEl(e); if (!w || !self.hold || self.hold.w !== w) return;
+      if (w.getAttribute('data-st') === 'halten') { w.setAttribute('data-st', 'offen'); var f = w.querySelector('.hp-pt-holdfill'); if (f) { f.style.transition = 'transform 260ms ease'; f.style.transform = 'scaleX(0)'; setTimeout(function () { f.style.transition = ''; }, 280); } w._t = setTimeout(function () { if (w.getAttribute('data-st') === 'offen') collapse(w); }, 2500); }
+      self.hold = null;
+    };
+    this.tickFlow = function (now) {
+      var r = R(); var dt = Math.min(0.1, (now - (self.last || now)) / 1000); self.last = now;
+      if (!r) return;
+      var h = self.hold;
+      if (h) { var p = Math.min(1, (now - h.t0) / 1200), f = h.w.querySelector('.hp-pt-holdfill'); if (f) f.style.transform = 'scaleX(' + p.toFixed(3) + ')'; if (p >= 1) { var w = h.w; self.hold = null; w.setAttribute('data-st', 'fertig'); setTimeout(function () { collapse(w); }, 350); holdAct(r, w.getAttribute('data-hp-pt-hold')); } }
+      var S = self.S; if (!S) return;
+      var sc = r.getAttribute('data-screen'), dlg = qs(r, '[data-hp-pt-dialog]'), modal = dlg && dlg.getAttribute('data-open') === '1';
+      if (modal) return;
+      if (sc === 'ex' && S.run === 'run') {
+        var D = dur(r, 'ex'); S.t += dt;
+        txt(qs(r, '[data-hp-pt-num]'), String(Math.max(0, Math.ceil(D - S.t - 0.001))));
+        if (S.t >= D) finishSet(r);
+      } else if (sc === 'pause') {
+        var P = dur(r, 'pause'); S.pt += dt;
+        var c = S.pt % 10, inh = c < 4, k = inh ? c / 4 : 1 - (c - 4) / 6;
+        var e2 = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        var pu = qs(r, '[data-hp-pt-puls]'); if (pu) pu.style.transform = 'scale(' + (0.679 + 0.321 * e2).toFixed(4) + ')';
+        txt(qs(r, '[data-hp-pt-bphase]'), inh ? 'Einatmen' : 'Ausatmen');
+        txt(qs(r, '[data-hp-pt-bnum]'), String(Math.max(0, Math.ceil(P - S.pt - 0.001))));
+        if (S.pt >= P) { S.set++; toEx(r, true); }
+      } else if (sc === 'trans') {
+        var T = dur(r, 'trans'); S.tt += dt;
+        var fp = Math.min(1, S.tt / T), fl = qs(r, '[data-hp-pt-tfill]');
+        if (fl) { var cp = 'inset(0 ' + ((1 - fp) * 100).toFixed(2) + '% 0 0 round 24px)'; if (fl._cp !== cp) { fl._cp = cp; fl.style.clipPath = cp; } }
+        txt(qs(r, '[data-hp-pt-tcount]'), String(Math.max(0, Math.ceil(T - S.tt - 0.001))));
+        if (S.tt >= T) self.nextEx();
+      }
+    };
+    this.soonMsg = function (r, m) { var t = r && r.querySelector('[data-hp-pt-toast]'); if (!t) return; t.textContent = m; t.setAttribute('data-show', '1'); clearTimeout(self.toastT); self.toastT = setTimeout(function () { t.setAttribute('data-show', '0'); }, 2200); };
+    // Noch nicht gebaute Ziele: kurzer Hinweis
+    this.soon = function (e) {
+      var r = root(e), t = r && r.querySelector('[data-hp-pt-toast]'); if (!t) return;
+      t.textContent = e.currentTarget.getAttribute('data-hp-pt-soon') || 'Folgt bald';
+      t.setAttribute('data-show', '1');
+      clearTimeout(self.toastT);
+      self.toastT = setTimeout(function () { t.setAttribute('data-show', '0'); }, 1800);
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    var loop = function (now) { try { self.tickFlow(now); } catch (err) {} self.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    var r = document.querySelector('[data-hp-pt]');
+    if (r) { var segs = r.querySelectorAll('[data-pick]'); for (var i = 0; i < segs.length; i++) segs[i].setAttribute('aria-pressed', segs[i].getAttribute('data-pick') === r.getAttribute('data-unit') ? 'true' : 'false'); }
+  }
+  componentWillUnmount() { clearTimeout(this.toastT); cancelAnimationFrame(this.raf); }
+  renderVals() {
+    return { pick: this.pick, go: this.go, toggleEx: this.toggleEx, soon: this.soon, startUnit: this.startUnit, orbTap: this.orbTap, nextEx: this.nextEx, askEnd: this.askEnd, closeDlg: this.closeDlg, endUnit: this.endUnit, holdClick: this.holdClick, holdDown: this.holdDown, holdUp: this.holdUp };
+  }
+}
+
+window.__c=new Component({});
+document.querySelectorAll('*').forEach(function(el){['click','pointerdown','pointerup','pointerleave','pointercancel'].forEach(function(ev){var n=el.getAttribute('data-h-'+ev);if(n&&window.__c[n])el.addEventListener(ev,window.__c[n].bind?window.__c[n]:window.__c[n]);});});
+if(window.__c.componentDidMount)window.__c.componentDidMount();
+</script></body>
+</html>
