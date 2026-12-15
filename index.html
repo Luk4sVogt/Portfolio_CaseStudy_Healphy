@@ -1220,20 +1220,381 @@ Alle Projekte
 <!-- Usability-Test -->
 <section id="testing" style="max-width: 1120px; margin: 0 auto; padding: clamp(96px, 12vw, 152px) clamp(20px, 5vw, 48px) 0; scroll-margin-top: 140px">
 <p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #4B5563">Usability-Test &amp; Iteration</p>
-<h2 style="margin: 0; max-width: 820px; font-size: clamp(34px, 4.4vw, 52px); line-height: 1.08; font-weight: 600; letter-spacing: -0.025em">Was im Test nicht verstanden wurde, habe ich umgebaut.</h2>
-<p style="margin: 24px 0 0; max-width: 720px; font-size: 20px; line-height: 1.55; color: #374151">Moderierter Test mit dem Mid-Fi-Prototyp: 3 Testpersonen (2 ohne, 1 mit Physio-Erfahrung), 3 Aufgaben. Die Frage dahinter: Werden Programme, Einheiten und Übungen als unterschiedliche Ebenen verstanden – und finden Nutzer:innen Anleitung, Überspringen und Fortschritt ohne Hilfe?</p>
+<h2 style="margin: 0; max-width: min(820px, calc(100% - 76px)); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; font-weight: 600; letter-spacing: -0.025em">Was im Test nicht verstanden wurde, habe ich umgebaut.</h2>
+<div class="hp-ki-anchor hp-ki-inline-anchor">
+<button type="button" class="hp-ki-trigger" data-hp-ki-trigger="testing" aria-expanded="false" aria-controls="hpKiCard3" aria-label="KI im Prozess: Testsessions auswerten">
+<span class="hp-ki-ring" aria-hidden="true"></span><svg class="hp-spark" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto; display: block; overflow: visible"><defs><linearGradient id="hpkiT3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4693C"></stop><stop offset="0.5" stop-color="#E5C62E"></stop><stop offset="1" stop-color="#4FA3DE"></stop></linearGradient></defs><path class="hp-spark-p" fill="url(#hpkiT3)" d="M11 3c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"></path><path class="hp-spark-s" fill="url(#hpkiT3)" d="M19.5 1.5c.2 1.7 1.1 2.6 2.8 2.8-1.7.2-2.6 1.1-2.8 2.8-.2-1.7-1.1-2.6-2.8-2.8 1.7-.2 2.6-1.1 2.8-2.8z"></path></svg>
+<span class="hp-ki-tip" aria-hidden="true">Wie habe ich hier KI genutzt?</span>
+</button>
+<div class="hp-ki-card" id="hpKiCard3" data-hp-ki-card="testing" data-open="0" role="region" aria-labelledby="hpKiTitle3" inert>
+<div class="hp-ki-inner">
+<div class="hp-ki-head"><span class="hp-ki-label" data-ki-i="0">KI im Prozess<span style="opacity: 0.45"> · </span>Claude</span></div>
+<div class="hp-ki-body">
+<div class="hp-ki-col" data-ki-i="1">
+  <h3 id="hpKiTitle3" class="hp-ki-title">Testsessions auswerten</h3>
+  <p class="hp-ki-intro">Vom anonymisierten Transkript zur Auswertung der drei Testsessions.</p>
 
-<aside aria-label="KI im Prozess" style="margin-top: 40px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E7E5DC; padding: clamp(20px, 3vw, 28px); display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: flex-start">
-<span style="width: 48px; height: 48px; flex: 0 0 auto; border-radius: 14px; background: #F6F5EF; display: flex; align-items: center; justify-content: center"><svg class="hp-spark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" style="flex: 0 0 auto; display: inline-block; vertical-align: -0.15em"><defs><linearGradient id="hpspk7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4693C"></stop><stop offset="0.5" stop-color="#E5C62E"></stop><stop offset="1" stop-color="#4FA3DE"></stop></linearGradient></defs><path class="hp-spark-p" fill="url(#hpspk7)" d="M11 3c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8z"></path><path class="hp-spark-s" fill="url(#hpspk7)" d="M19.5 1.5c.2 1.7 1.1 2.6 2.8 2.8-1.7.2-2.6 1.1-2.8 2.8-.2-1.7-1.1-2.6-2.8-2.8 1.7-.2 2.6-1.1 2.8-2.8z"></path></svg></span>
-<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #4B5563">KI im Prozess</span><span style="padding: 2px 10px; border-radius: 999px; background: #F2F1EA; font-size: 12px; font-weight: 600">Claude</span></div>
-<h4 style="margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600">Testsessions auswerten</h4>
-<p style="margin: 0; font-size: 16px; color: #1F2937">Wie im Research: Die Transkripte der Testsessions hat Claude ins Testskript übertragen, ich habe geprüft und die Probleme anschließend geclustert. So blieb mehr Zeit für das, was zählt – die Verbesserungen.</p>
 </div>
+<ol class="hp-ki-steps" data-ki-i="2">
+  <li class="hp-ki-step">
+    <span class="hp-ki-num">1</span>
+    <div class="hp-ki-stxt">
+      <div class="hp-ki-shead"><span class="hp-ki-who hp-ki-me">Ich</span><span class="hp-ki-who hp-ki-ai">Claude</span><b>Antworten im Testskript zuordnen</b></div>
+      <span>Ich habe die Transkripte anonymisiert, an Claude übergeben und Claude mit Notion verbunden. Claude hat die Aussagen pro Testperson den Fragen im Template zugeordnet und die Antwortfelder ausgefüllt.</span>
+  <figure class="hp-ki-chat">
+    <figcaption class="hp-ki-chat-header">Beispielprompt</figcaption>
+    <div class="hp-ki-chat-message hp-ki-chat-user">
+      <p>Öffne mein Testskript in Notion und fülle es für jede Testperson separat aus. Ordne die Aussagen aus dem anonymisierten Transkript den passenden Fragen zu. Markiere offene Fragen mit „Keine Antwort im Transkript“ und halte Beobachtungen getrennt von den Antworten fest.</p>
+    </div>
+  </figure>
+    </div>
+  </li>
+  <li class="hp-ki-step">
+    <span class="hp-ki-num">2</span>
+    <div class="hp-ki-stxt">
+      <div class="hp-ki-shead"><span class="hp-ki-who hp-ki-ai">Claude</span><b>Beobachtete Probleme clustern</b></div>
+      <span>Claude hat ähnliche Probleme aus den drei Sessions zu Themen gebündelt. So ließ sich schneller erkennen, an welchen Stellen mehrere Testpersonen ins Stocken gerieten.</span>
+    </div>
+  </li>
+  <li class="hp-ki-step">
+    <span class="hp-ki-num">3</span>
+    <div class="hp-ki-stxt">
+      <div class="hp-ki-shead"><span class="hp-ki-who hp-ki-me">Ich</span><b>Cluster prüfen und anpassen</b></div>
+      <span>Ich habe die Gruppen anhand der Beobachtungen geprüft und die Zuordnung der Probleme überarbeitet.</span>
+    </div>
+  </li>
+</ol>
+<aside class="hp-ki-next" data-ki-i="2">
+  <h4>Beim nächsten Test</h4>
+  <p>Ich würde die Transkripte mit Zeitstempeln versehen und Claude bitten, neben jeder Antwort im Notion-Testskript einen Link einzufügen. Ein Klick auf eine Zeitmarke wie <span class="hp-ki-time">02:14&nbsp;↗</span> würde direkt zur passenden Stelle im Transkript führen. Dort lässt sich die vollständige Antwort im Zusammenhang nachlesen.</p>
 </aside>
 
-<article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 1</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Programme vergleichen</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Du möchtest wissen, was die Programme voneinander unterscheidet. Wie gehst du vor?“</p></div>
+</div>
+</div>
+</div>
+</div>
+<style>
+.hp-lab{margin-top:32px;display:grid;grid-template-columns: minmax(0,1.18fr) minmax(0,1fr);align-items:center;gap:clamp(28px,4vw,60px);color:#111827}
+.hp-lab h3{font-size:clamp(21px,2vw,25px);letter-spacing:-.025em;font-weight:600;line-height:1.2;margin:0}
+.hp-lab figure{margin:0;min-width:0}
+.hp-lab figure p{margin:6px 0 0;font-size:16px;line-height:1.45;color:#4b5563}
+.hp-lab .lab-stage{width:100%;display:block;touch-action:pan-y;cursor:pointer;overflow:visible;margin:0 auto;max-width:540px}
+.hp-lab .lab-stage *{vector-effect:non-scaling-stroke}
+.hp-lab .lab-stage text{font:600 12px Figtree,system-ui,sans-serif;stroke:none;fill:#253044}
+.hp-lab .lab-layer{color:#7d848a;cursor:pointer}
+.hp-lab .lab-layer text{fill:currentColor;font-size:10px}
+.hp-lab .lab-layer .lab-caption{font-size:12px;font-weight:700}
+.hp-lab .lab-layer .lab-small{font-size:8.5px}
+.hp-lab .lab-face{fill:#f4f4f0;stroke:#a8aeae;transition:fill .26s,stroke .26s}
+.hp-lab .lab-edge{fill:#e2e4e0;stroke:#a8aeae;transition:fill .26s,stroke .26s}
+.hp-lab .lab-inset{fill:#fbfbf8;stroke:currentColor}
+.hp-lab .lab-dark{fill:currentColor;stroke:none}
+.hp-lab .lab-layer.lab-live{color:#243243}
+.hp-lab .lab-live .lab-face{fill:var(--tone);stroke:#344150}
+.hp-lab .lab-live .lab-edge{fill:var(--tone);stroke:#344150;filter:brightness(.91)}
+.hp-lab .lab-layer .lab-minutes-choice{fill:#e2e4e0;transition:transform .32s cubic-bezier(.22,.85,.32,1.15)}
+.hp-lab .lab-live .lab-minutes-choice{fill:var(--tone)}
+.hp-lab .lab-live .lab-recommended{fill:#000}
+.hp-lab .lab-facts{display:flex;gap:26px;flex-wrap:wrap;border-top:1px solid #deded6;padding-top:14px}
+.hp-lab .lab-facts span{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.hp-lab .lab-facts b{font-weight:600;font-size:30px;line-height:1}
+.hp-lab .lab-options{margin-top:16px}
+.hp-lab .lab-option{display:grid;grid-template-columns:30px 1fr;gap:12px;width:100%;color:#374151;text-align:left;background:none;border:0;border-top:1px solid #deded6;padding:14px 0;cursor:pointer;font:400 16px/1.42 Figtree,system-ui,sans-serif}
+.hp-lab .lab-option strong{display:block;width:fit-content;color:#111827;font-size:18px;font-weight:600;letter-spacing:-.015em;margin-bottom:3px;background:linear-gradient(var(--tone),var(--tone)) left 90%/0 36% no-repeat;transition:background-size .3s}
+.hp-lab .lab-option.lab-highlight strong{background-size:100% 36%}
+.hp-lab .lab-option:focus-visible{outline:2px solid #485b72;outline-offset:4px}
+.hp-lab .lab-key{height:17px;width:23px;margin-top:5px;position:relative}
+.hp-lab .lab-key:before,.hp-lab .lab-key:after{content:"";position:absolute;inset:4px 3px 1px;border:1px solid #7d858a;transform:rotate(30deg) skewX(-30deg) scaleY(.86);border-radius:3px;background:#fafaf7;transition:transform .35s}
+.hp-lab .lab-key:after{background:var(--tone);transform:translateY(-3px) rotate(30deg) skewX(-30deg) scaleY(.86)}
+.hp-lab .lab-highlight .lab-key:after{transform:translateY(-8px) rotate(30deg) skewX(-30deg) scaleY(.86);border-color:#253044}
+@media(max-width:800px){.hp-lab{grid-template-columns:1fr;gap:32px}.hp-lab .lab-stage{max-width:410px}.hp-lab .lab-facts{gap:12px 20px}}
+@media(prefers-reduced-motion:reduce){.hp-lab *,.hp-lab *:after{transition:none!important}}
+#testing .hp-ki-inline-anchor{
+  --ki-circle-size:56px;
+  --ki-expand:520ms cubic-bezier(.22,1,.36,1);
+  --ki-collapse:540ms cubic-bezier(.5,0,.24,1);
+  container-type:inline-size;
+  height:auto;
+  margin-top:6px;
+  overflow-anchor:none;
+}
+#hpKiCard3{
+  position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;
+  box-sizing:border-box;width:var(--ki-circle-size);height:auto;margin:0 0 0 auto;padding-top:var(--ki-circle-size);
+  visibility:visible;border-radius:28px;box-shadow:inset 0 0 0 1px #e8e4da;background:#fff;
+  transition:width var(--ki-collapse),grid-template-rows var(--ki-collapse),border-radius var(--ki-collapse);
+}
+#hpKiCard3[data-open="1"]{
+  width:100%;grid-template-rows:1fr;border-radius:20px;box-shadow:inset 0 0 0 1px #e8e4da;
+  transition:width var(--ki-expand),grid-template-rows var(--ki-expand),border-radius var(--ki-expand);
+}
+#hpKiCard3 .hp-ki-inner{
+  position:static;min-height:0;width:100cqw;justify-self:end;overflow:hidden;padding:0;
+}
+#hpKiCard3 .hp-ki-head,#hpKiCard3 .hp-ki-body{box-sizing:border-box;width:100%;padding-inline:clamp(16px,4vw,36px)}
+#hpKiCard3 .hp-ki-head{
+  position:absolute;top:0;right:0;width:100cqw;height:var(--ki-circle-size);justify-content:flex-start;
+}
+#hpKiCard3 .hp-ki-body{padding-bottom:clamp(18px,4vw,32px)}
+#testing .hp-ki-inline-anchor .hp-ki-trigger{top:0;right:0;background:transparent}
+#testing .hp-ki-inline-anchor .hp-ki-trigger[data-in="1"]{transform:none}
+@media(prefers-reduced-motion:reduce){#hpKiCard3,#hpKiCard3[data-open="1"]{transition:none}}
+#hpKiCard3 .hp-ki-body{grid-template-columns:minmax(0,1fr);gap:18px}
+#hpKiCard3 .hp-ki-title{margin-bottom:8px}
+#hpKiCard3 .hp-ki-intro{margin:0;color:#4B5563;font-size:15px;line-height:1.5}
+#hpKiCard3 .hp-ki-chat{margin:12px 0 0;color:#29241F}
+#hpKiCard3 .hp-ki-chat-header{margin-bottom:6px;font-size:13px;font-weight:700;color:#68544B}
+#hpKiCard3 .hp-ki-chat-message{padding:14px 16px;font-size:15px;line-height:1.56}
+#hpKiCard3 .hp-ki-chat-message p{margin:0;max-width:76ch}
+#hpKiCard3 .hp-ki-chat-user{width:fit-content;max-width:100%;box-sizing:border-box;background:#F1E9DD;border-radius:14px 14px 3px 14px}
+#hpKiCard3 .hp-ki-steps{gap:9px}
+#hpKiCard3 .hp-ki-step{gap:10px;padding:12px;background:#F7F7F3;border:1px solid #EBEBE4;border-radius:12px}
+#hpKiCard3 .hp-ki-step::after{display:none}
+#hpKiCard3 .hp-ki-stxt{padding-top:0;flex:1}
+#hpKiCard3 .hp-ki-shead b{flex-basis:100%}
+#hpKiCard3 .hp-ki-next{grid-column:1/-1;border-top:1px solid #E7E5DC;padding:12px 0 0}
+#hpKiCard3 .hp-ki-next h4{margin:0 0 4px;color:#111827;font-size:15px}
+#hpKiCard3 .hp-ki-next p{margin:0;color:#4B5563;font-size:14px;line-height:1.5}
+#hpKiCard3 .hp-ki-time{display:inline-block;padding:0 5px;border:1px solid #D9E1DE;border-radius:5px;background:#EEF4F1;color:#2A5548;font-variant-numeric:tabular-nums}
+@media(max-width:480px){#hpKiCard3 .hp-ki-step{gap:7px;padding:9px}#hpKiCard3 .hp-ki-chat-message{padding:8px 9px}}
+</style>
+<!-- TODO: Die vier isometrischen Karten im Abschnitt Usability-Test &amp; Iteration weiter ausarbeiten. -->
+<div class="hp-lab">
+<figure>
+<h3>Moderierter Usability-Test</h3>
+<p>Mit dem Mid-Fi-Prototyp</p>
+<svg class="lab-stage" viewBox="0 0 490 322" role="img" aria-label="Vier isometrische Karten zu Erkennen, Verstehen, Orientierung und Erwartung. Jede Frage hebt die zugehörige Karte hervor." fill="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="lab-dots" width="17.32" height="10" patternUnits="userSpaceOnUse"><path d="M1 1h.1M9.66 6h.1" stroke="#a9b5b4" stroke-width="1.25"/></pattern>
+<radialGradient id="lab-fade"><stop offset=".46" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="lab-mask"><ellipse cx="245" cy="161" rx="245" ry="161" fill="url(#lab-fade)"/></mask>
+</defs>
+<rect width="490" height="322" fill="url(#lab-dots)" mask="url(#lab-mask)"/>
+<g class="lab-layer" data-topic="0" style="--tone:#FBD3C1">
+<title>Erkennen · Einheiten vergleichen</title>
+<g transform="translate(24 101) matrix(.866 -.5 .866 .5 0 0)">
+<rect class="lab-edge" x="-7" y="7" width="150" height="102" rx="10"/>
+<rect class="lab-face" width="150" height="102" rx="10"/>
+<rect class="lab-inset" x="9" y="8" width="132" height="20" rx="6"/>
+<rect class="lab-inset lab-minutes-choice" x="53" y="9" width="44" height="18" rx="5" />
+<g stroke="none" text-anchor="middle">
+<text class="lab-small" x="31" y="21.5">5 Min</text><text class="lab-small" x="75" y="21.5">10 Min</text><text class="lab-small" x="119" y="21.5">15 Min</text>
+</g>
+<text class="lab-caption" data-unit-name="" x="10" y="44">Standardeinheit</text>
+<rect class="lab-dark lab-recommended" data-unit-badge="" x="112" y="36" width="27" height="8" rx="4"/>
+<text data-unit-count="" x="10" y="59">4 Übungen</text>
+<g data-unit-chips="">
+<rect class="lab-inset" x="10" y="65" width="17" height="9" rx="4.5"/><rect class="lab-inset" x="31" y="65" width="17" height="9" rx="4.5"/><rect class="lab-inset" x="52" y="65" width="17" height="9" rx="4.5"/><rect class="lab-inset" x="73" y="65" width="17" height="9" rx="4.5"/><rect class="lab-inset" x="94" y="65" width="17" height="9" rx="4.5" visibility="hidden"/><rect class="lab-inset" x="115" y="65" width="17" height="9" rx="4.5" visibility="hidden"/>
+</g>
+<rect class="lab-inset" x="10" y="82" width="61" height="12" rx="4"/>
+<rect class="lab-dark" x="79" y="82" width="61" height="12" rx="4"/>
+</g>
+</g>
+<g class="lab-layer" data-topic="1" style="--tone:#F7E8A4">
+<title>Verstehen · Einheit und zugehörige Übungen</title>
+<g transform="translate(248 111) matrix(.866 -.5 .866 .5 0 0)">
+<rect class="lab-edge" x="-7" y="7" width="150" height="102" rx="10"/>
+<rect class="lab-face" width="150" height="102" rx="10"/>
+<rect class="lab-inset" x="13" y="12" width="124" height="22" rx="5"/>
+<text class="lab-caption" x="22" y="27">Standardeinheit</text>
+<path d="M24 35v50m0-31h13m-13 29h13" stroke="currentColor"/>
+<circle class="lab-dark" cx="24" cy="54" r="2"/><circle class="lab-dark" cx="24" cy="83" r="2"/>
+<rect class="lab-inset" x="37" y="44" width="100" height="20" rx="5"/>
+<text x="47" y="57.5">Pendeln</text>
+<rect class="lab-inset" x="37" y="73" width="100" height="20" rx="5"/>
+<text x="47" y="86.5">Rotation</text>
+</g>
+</g>
+<g class="lab-layer" data-topic="2" style="--tone:#CBEBDF">
+<title>Orientierung · Zur Anleitung oder zur nächsten Übung finden</title>
+<g transform="translate(24 233) matrix(.866 -.5 .866 .5 0 0)">
+<rect class="lab-edge" x="-7" y="7" width="150" height="102" rx="10"/>
+<rect class="lab-face" width="150" height="102" rx="10"/>
+<text class="lab-caption" x="12" y="21">Aktuelle Übung</text>
+
+<path d="M19 30v28m0 0h12m-12 0v24h12m-5-28 5 4-5 4m0 16 5 4-5 4" stroke="currentColor"/>
+<rect class="lab-inset" x="34" y="47" width="104" height="20" rx="5"/>
+<text x="43" y="60">Anleitung öffnen</text>
+<rect class="lab-inset" x="34" y="73" width="104" height="20" rx="5"/>
+<text x="43" y="86.5">Überspringen</text>
+</g>
+</g>
+<g class="lab-layer" data-topic="3" style="--tone:#C6E2F6">
+<title>Erwartung · Nach dem Überspringen geht die Einheit weiter</title>
+<g transform="translate(248 243) matrix(.866 -.5 .866 .5 0 0)">
+<rect class="lab-edge" x="-7" y="7" width="150" height="102" rx="10"/>
+<rect class="lab-face" width="150" height="102" rx="10"/>
+<rect class="lab-inset" x="12" y="13" width="126" height="25" rx="5" stroke-dasharray="3 2"/>
+<text x="22" y="29.5">Überspringen</text>
+<path d="M75 41v15m-4-4 4 4 4-4" stroke="currentColor"/>
+<rect class="lab-inset" x="12" y="61" width="126" height="29" rx="5"/>
+<text class="lab-caption" x="22" y="80">Nächste Übung</text>
+<path d="M119 75h10m-4-4 4 4-4 4" stroke="currentColor"/>
+</g>
+</g>
+</svg>
+<figcaption><div class="lab-facts"><span><b>3</b> Testpersonen</span><span><b>3</b> Aufgaben</span></div>
+<p>Eine Person hatte Physio-Erfahrung, zwei hatten keine.</p></figcaption>
+</figure>
+<div><h3>Was wollte ich untersuchen?</h3>
+<div class="lab-options" role="group" aria-label="Bereich im Prototyp hervorheben">
+<button type="button" class="lab-option" aria-pressed="false" style="--tone:#FBD3C1"><span class="lab-key" aria-hidden="true"></span><span><strong>Erkennen</strong>Erkennen die Testpersonen schnell, worin sich die Einheiten unterscheiden?</span></button>
+<button type="button" class="lab-option" aria-pressed="false" style="--tone:#F7E8A4"><span class="lab-key" aria-hidden="true"></span><span><strong>Verstehen</strong>Verstehen sie die angezeigten Informationen, etwa welche Übungen zu einer Einheit gehören?</span></button>
+<button type="button" class="lab-option" aria-pressed="false" style="--tone:#CBEBDF"><span class="lab-key" aria-hidden="true"></span><span><strong>Orientierung</strong>Kommen sie ohne Hilfe durch den Ablauf, etwa wenn sie die Anleitung öffnen, eine Übung überspringen oder ihren Fortschritt ansehen wollen?</span></button>
+<button type="button" class="lab-option" aria-pressed="false" style="--tone:#C6E2F6"><span class="lab-key" aria-hidden="true"></span><span><strong>Erwartung</strong>Reagiert der Prototyp auf ihre Eingaben so, wie sie es erwarten?</span></button></div></div></div>
+<script>
+(() => {
+  const testingTrigger = document.querySelector('[data-hp-ki-trigger="testing"]');
+  const testingPanel = document.getElementById('hpKiCard3');
+
+  function setTestingPanel(open) {
+    testingTrigger.setAttribute('aria-expanded', String(open));
+    testingPanel.dataset.open = open ? '1' : '0';
+    testingPanel.inert = !open;
+  }
+
+  testingTrigger.addEventListener('click', () => {
+    setTestingPanel(testingTrigger.getAttribute('aria-expanded') === 'false');
+  });
+  document.addEventListener('click', event => {
+    if (testingPanel.dataset.open !== '1') return;
+    if (testingPanel.contains(event.target) || testingTrigger.contains(event.target)) return;
+    setTestingPanel(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && testingPanel.dataset.open === '1') {
+      setTestingPanel(false);
+      testingTrigger.focus();
+    }
+  });
+
+  const lab = document.querySelector('.hp-lab');
+  const stage = lab.querySelector('.lab-stage');
+  const cards = [...stage.querySelectorAll('.lab-layer')];
+  const options = [...lab.querySelectorAll('.lab-option')];
+  const questions = lab.querySelector('.lab-options');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const positions = cards.map(() => ({ height: 0, speed: 0, target: 0 }));
+
+  const units = [
+    { name: 'Kurzeinheit', exercises: 2 },
+    { name: 'Standardeinheit', exercises: 4 },
+    { name: 'Komplette Einheit', exercises: 6 }
+  ];
+  const unitTitle = stage.querySelector('[data-unit-name]');
+  const unitCount = stage.querySelector('[data-unit-count]');
+  const recommended = stage.querySelector('[data-unit-badge]');
+  const chips = [...stage.querySelector('[data-unit-chips]').children];
+  const durationHighlight = stage.querySelector('.lab-minutes-choice');
+  let unitIndex = 1;
+  let unitTimer = 0;
+  let frame = 0;
+  let previousTime = 0;
+  let selected = -1;
+  let active = -1;
+
+  function setUnit(index) {
+    unitIndex = index;
+    const unit = units[index];
+    durationHighlight.style.transform = 'translateX(' + (index - 1) * 44 + 'px)';
+    unitTitle.textContent = unit.name;
+    unitCount.textContent = unit.exercises + ' Übungen';
+    recommended.setAttribute('visibility', index === 1 ? 'visible' : 'hidden');
+    chips.forEach((chip, chipIndex) => {
+      chip.setAttribute('visibility', chipIndex < unit.exercises ? 'visible' : 'hidden');
+    });
+    if (!reducedMotion.matches) {
+      const fade = [{ opacity: .35 }, { opacity: 1 }];
+      unitTitle.animate(fade, 260);
+      unitCount.animate(fade, 260);
+    }
+  }
+
+  function updateUnitTimer() {
+    clearInterval(unitTimer);
+    if (active === 0 && !reducedMotion.matches && !document.hidden) {
+      unitTimer = setInterval(() => setUnit((unitIndex + 1) % units.length), 2100);
+    }
+  }
+
+  function draw(now) {
+    const dt = Math.min((now - previousTime) / 1000, .032);
+    previousTime = now;
+    let moving = false;
+    positions.forEach((state, index) => {
+      const steps = Math.ceil(dt * 180);
+      for (let step = 0; step < steps; step++) {
+        state.speed += ((state.target - state.height) * 220 - state.speed * 22) * dt / steps;
+        state.height += state.speed * dt / steps;
+      }
+      if (reducedMotion.matches || (Math.abs(state.speed) < .1 && Math.abs(state.target - state.height) < .03)) {
+        state.height = state.target;
+        state.speed = 0;
+      } else {
+        moving = true;
+      }
+      cards[index].setAttribute('transform', 'translate(0 ' + -state.height + ')');
+    });
+    frame = moving ? requestAnimationFrame(draw) : 0;
+  }
+
+  function show(index) {
+    if (active === index) return;
+    active = index;
+    cards.forEach((card, cardIndex) => {
+      const highlighted = cardIndex === active;
+      card.classList.toggle('lab-live', highlighted);
+      options[cardIndex].classList.toggle('lab-highlight', highlighted);
+      positions[cardIndex].target = highlighted ? 13 : 0;
+    });
+    updateUnitTimer();
+    if (!frame) {
+      previousTime = performance.now();
+      frame = requestAnimationFrame(draw);
+    }
+  }
+
+  function select(index) {
+    selected = selected === index ? -1 : index;
+    options.forEach((button, buttonIndex) => {
+      button.setAttribute('aria-pressed', String(buttonIndex === selected));
+    });
+    show(selected);
+  }
+
+  stage.addEventListener('pointerover', event => {
+    const card = event.target.closest('.lab-layer');
+    if (card && event.pointerType === 'mouse') show(Number(card.dataset.topic));
+  });
+  stage.addEventListener('pointerleave', () => show(selected));
+  stage.addEventListener('click', event => {
+    const card = event.target.closest('.lab-layer');
+    if (card) select(Number(card.dataset.topic));
+  });
+
+  options.forEach((button, index) => {
+    button.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show(index);
+    });
+    button.addEventListener('focus', () => show(index));
+    button.addEventListener('click', () => select(index));
+    button.addEventListener('keydown', event => {
+      if (index !== 0 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      setUnit((unitIndex + direction + units.length) % units.length);
+      updateUnitTimer();
+    });
+  });
+  questions.addEventListener('pointerleave', () => show(selected));
+  questions.addEventListener('focusout', event => {
+    if (!questions.contains(event.relatedTarget)) show(selected);
+  });
+  reducedMotion.addEventListener('change', updateUnitTimer);
+  document.addEventListener('visibilitychange', updateUnitTimer);
+})();
+</script><article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 1</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Einheiten vergleichen</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Du möchtest wissen, was die Einheiten voneinander unterscheidet. Wie gehst du vor?“</p></div>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px">
 <div data-hp-demo-wrap="1" style="display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #EDEBE3; color: #111827; font-size: 13px; font-weight: 600">Mid-Fi · vorher</span><div style="position: relative; width: 240px; flex: 0 0 auto"><img src="assets/8b4240f56b4a00f32463694788a006a8.png" alt="Mid-Fi: Chips ohne Beschriftung, wirken wie Buttons" style="display: block; width: 100%; height: auto; border-radius: 28px; box-shadow: 0 0 0 1px rgba(17,24,39,0.1), 0 20px 40px -24px rgba(17,24,39,0.35)"><span aria-hidden="true" style="position: absolute; left: -2px; top: 43%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 999px; background: #F2E15A; color: #111827; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255,255,255,0.85); z-index: 6">1</span></div></div>
 <div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #F2E15A; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">1</span>Beobachtung im Test</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Inhalt der Einheit wurde nicht erkannt</span><span style="font-size: 16px; color: #374151">Die Chips wurden als interaktive Elemente gelesen – als Untereinheiten, nicht als Inhalt der Einheit.</span><span style="margin-top: 8px; padding-top: 12px; border-top: 1px solid #EFEDE6; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563">Interpretation</span><span style="font-size: 16px; color: #374151">Kein Verständnis-, sondern ein Layout-Problem: Übungen, Equipment und Chips standen so dicht beieinander, dass die Chips nicht als Inhalt der Einheit erkennbar waren.</span></span></div>
@@ -1246,7 +1607,7 @@ Alle Projekte
 </article>
 
 <article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 2</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Passende Einheit starten</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Du hast heute wenig Zeit und möchtest eine Einheit starten. Beginne mit einer passenden Einheit.“</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 2</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Details der Einheiten anschauen</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Du möchtest dir die Details der Einheiten anschauen. Wie gehst du vor?“</p></div>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px">
 <div data-hp-demo-wrap="1" style="display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #EDEBE3; color: #111827; font-size: 13px; font-weight: 600">Mid-Fi · vorher</span><div style="position: relative; width: 240px; height: 519px; flex: 0 0 auto"><div data-hp-demo="stack" role="img" aria-label="Animation: Ein Finger tippt im Mid-Fi auf den Kartenstapel im Hauptteil, der Stapel klappt auf, die Liste scrollt und klappt wieder zu." style="position: relative; width: 240px; height: 519px; border-radius: 28px; overflow: hidden; background: #F3F4F6; box-shadow: 0 0 0 1px rgba(17,24,39,0.1), 0 20px 40px -24px rgba(17,24,39,0.35)"><div style="position: absolute; left: 0; top: 0; width: 414px; height: 896px; transform: scale(0.57971); transform-origin: 0 0; font-family: 'Figtree', system-ui, sans-serif; color: #111827"><div style="position: absolute; left: 0; top: 0; width: 414px; height: 88px; background: #FFFFFF; z-index: 20"><span style="position: absolute; left: 16px; top: 44px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M12 19l-7-7 7-7"></path></svg></span><span style="position: absolute; left: 56px; top: 44px; font-size: 16px; font-weight: 500">Einheitenauswahl</span></div><div class="hp-demo-anim hp-st-scroll" style="position: absolute; left: 0; top: 0; width: 414px; height: 1300px"><span style="position: absolute; left: 16px; top: 100px; font-size: 16px">Welche Einheit passt dir heute am besten?</span><div style="position: absolute; left: 16px; top: 140px; width: 382px; height: 174px; border-radius: 16px; background: #FFFFFF; box-shadow: 0 2px 10px rgba(17,24,39,0.08)"><div style="position: absolute; left: 17px; top: 17px; width: 348px; height: 52px; border-radius: 12px; background: #F3F4F6"><span style="position: absolute; left: 4px; top: 4px; width: 113px; height: 44px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 4px rgba(17,24,39,0.1)"></span><span style="position: absolute; left: 4px; top: 4px; width: 113px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700">5 Min</span><span style="position: absolute; left: 117px; top: 4px; width: 113px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #4B5563">10 Min</span><span style="position: absolute; left: 231px; top: 4px; width: 113px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #4B5563">15 Min</span></div><span style="position: absolute; left: 17px; top: 82px; font-size: 21px; font-weight: 600">Kurzeinheit</span><span style="position: absolute; left: 17px; top: 115px; font-size: 13.5px; color: #374151">Die wichtigsten zwei Übungen für dich.</span><span style="position: absolute; left: 17px; top: 139px; font-size: 13.5px; color: #374151">2 Übungen&nbsp;&nbsp;kein Equipment</span></div><span style="position: absolute; left: 16px; top: 345px; font-size: 14px; font-weight: 600; color: #4B5563">Warm-Up</span><div style="position: absolute; left: 16px; top: 387px; width: 382px; height: 145px"><div class="hp-demo-anim " style="position: absolute; left: 0; top: 0; z-index: 1; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim " style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #9CA3AF">Nackendehnung</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Dehnung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div><div class="hp-demo-anim " style="position: absolute; left: 0; top: 41px; z-index: 2; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim " style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #111827">Pendeln</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Mobilisierung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div></div><span style="position: absolute; left: 16px; top: 566px; font-size: 14px; font-weight: 600; color: #4B5563">Hauptteil</span><div style="position: absolute; left: 16px; top: 606px; width: 382px; height: 340px"><div class="hp-demo-anim hp-st-c3" style="position: absolute; left: 0; top: 0; z-index: 1; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim hp-st-t3" style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #111827">Schulterblatt-Retraktion</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Kräftigung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div><div class="hp-demo-anim hp-st-c2" style="position: absolute; left: 0; top: 0; z-index: 2; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim hp-st-t2" style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #111827">Butterfly</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Dehnung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div><div class="hp-demo-anim hp-st-c1" style="position: absolute; left: 0; top: 0; z-index: 3; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim " style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #111827">Rotation im Ellenbogen</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Mobilisierung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div></div><div class="hp-demo-anim hp-st-rest" style="position: absolute; left: 16px; top: 813px; width: 382px"><span style="display: block; font-size: 14px; font-weight: 600; color: #4B5563">Cooldown</span><div style="position: relative; margin-top: 8px; height: 104px"><div class="hp-demo-anim " style="position: absolute; left: 0; top: 0; width: 382px; height: 104px; box-sizing: border-box; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E7EB; box-shadow: 0 2px 10px rgba(17,24,39,0.06)"><span style="position: absolute; left: 12px; top: 12px; width: 80px; height: 80px; border-radius: 10px; background: #F3F4F6"></span><span class="hp-demo-anim " style="position: absolute; left: 104px; top: 14px; font-size: 17px; font-weight: 600; color: #111827">PMR Jacobsen Rücken</span><span style="position: absolute; left: 104px; top: 42px; font-size: 14px; color: #4B5563">45 Sek • 3 Durchgänge</span><span style="position: absolute; left: 104px; top: 66px; height: 26px; padding: 0 12px; border-radius: 13px; background: #F3F4F6; font-size: 12.5px; color: #374151; display: flex; align-items: center">Entspannung</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; right: 16px; top: 42px"><path d="M6 9l6 6 6-6"></path></svg></div></div></div></div><div style="position: absolute; left: 0; top: 774px; width: 414px; height: 122px; background: linear-gradient(180deg, rgba(243,244,246,0) 0%, #F3F4F6 28%); z-index: 20"><span style="position: absolute; left: 34px; top: 32px; width: 346px; height: 56px; border-radius: 14px; background: #111827; color: #FFFFFF; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center">Einheit starten</span></div><span aria-hidden="true" class="hp-demo-anim hp-cur-stack" style="position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: rgba(17,24,39,0.28); border: 3px solid #FFFFFF; box-shadow: 0 6px 18px rgba(17,24,39,0.3); z-index: 50; pointer-events: none"><span class="hp-demo-anim hp-cur-stack-ring" style="position: absolute; inset: -3px; border-radius: 999px; border: 3px solid rgba(17,24,39,0.5); opacity: 0"></span></span></div></div><span aria-hidden="true" style="position: absolute; left: -2px; top: 76%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 999px; background: #F2E15A; color: #111827; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255,255,255,0.85); z-index: 60">2</span></div><button type="button" data-h-click="toggleDemo" data-hp-demo-btn="1" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D6CB; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><svg data-hp-ico-pause="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg><svg data-hp-ico-play="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none"><path d="M7 4.5v15l12-7.5z"></path></svg><span data-hp-btn-label="1">Animation pausieren</span></button></div>
 <div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #F2E15A; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">2</span>Beobachtung im Test</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Kartenstapel sorgte für Verwirrung</span><span style="font-size: 16px; color: #374151">Die Reihenfolge war nicht klar, ebenso wenig, wie man den Stapel ein- und ausklappt. Eine Testperson dachte, man könne damit die Reihenfolge ändern.</span></div>
@@ -1259,18 +1620,305 @@ Alle Projekte
 </article>
 
 <article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
-<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 3</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Übung überspringen</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Diese Übung tut dir heute nicht gut. Du willst sie überspringen und mit der Einheit weitermachen.“</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Aufgabe 3</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Passende Einheit starten und durchführen</h3><p style="margin: 0; font-size: 16px; color: #4B5563; font-style: italic">„Wähle eine passende Einheit, starte sie und führe sie durch.“</p><p style="margin: 0; font-size: 15px; color: #4B5563"><strong>Unteraufgabe</strong> · Übung überspringen und mit der Einheit weitermachen</p></div>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px">
 <div data-hp-demo-wrap="1" style="display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #EDEBE3; color: #111827; font-size: 13px; font-weight: 600">Mid-Fi · vorher</span><div style="position: relative; width: 240px; height: 519px; flex: 0 0 auto"><div data-hp-demo="skip-before" role="img" aria-label="Animation: Im Mid-Fi tippt ein Finger erst auf den Stepper – nichts passiert. Erst über das Drei-Punkte-Menü öffnet sich ein Modal mit „Übung überspringen“, danach folgt Übung 2 von 4." style="position: relative; width: 240px; height: 519px; border-radius: 28px; overflow: hidden; background: #F3F4F6; box-shadow: 0 0 0 1px rgba(17,24,39,0.1), 0 20px 40px -24px rgba(17,24,39,0.35)"><div style="position: absolute; left: 0; top: 0; width: 414px; height: 896px; transform: scale(0.57971); transform-origin: 0 0; font-family: 'Figtree', system-ui, sans-serif; color: #111827"><img src="assets/ba396b3885dc5b9fdf78b8e5c8043162.png" alt="" style="position: absolute; left: 0; top: 0; width: 414px; height: 896px"><span class="hp-demo-anim hp-skipA-q" aria-hidden="true" style="position: absolute; left: 207px; top: 170px; transform: translateX(-50%); padding: 8px 16px; border-radius: 999px; background: #111827; color: #FFFFFF; font-size: 17px; font-weight: 600; white-space: nowrap; opacity: 0; z-index: 30">Nichts passiert …</span><div class="hp-demo-anim hp-skipA-dim" style="position: absolute; inset: 0; background: rgba(17,24,39,0.38); opacity: 0; z-index: 25"></div><div class="hp-demo-anim hp-skipA-modal" style="position: absolute; left: 24px; top: 600px; width: 366px; height: 260px; border-radius: 22px; overflow: hidden; opacity: 0; z-index: 26; box-shadow: 0 20px 50px rgba(17,24,39,0.3)"><img src="assets/e2d171166eca1fcbe499077945917e88.png" alt="" style="display: block; width: 366px; height: 260px"><span class="hp-demo-anim hp-skipA-hl" style="position: absolute; left: 20px; top: 56px; width: 326px; height: 56px; border-radius: 12px; background: rgba(17,24,39,0.12); opacity: 0"></span></div><img class="hp-demo-anim hp-skipA-next" src="assets/111b436f67b1842d077a8f1562b817ed.png" alt="" style="position: absolute; left: 0; top: 0; width: 414px; height: 896px; opacity: 0; z-index: 40"><span aria-hidden="true" class="hp-demo-anim hp-cur-skipA" style="position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: rgba(17,24,39,0.28); border: 3px solid #FFFFFF; box-shadow: 0 6px 18px rgba(17,24,39,0.3); z-index: 50; pointer-events: none"><span class="hp-demo-anim hp-cur-skipA-ring" style="position: absolute; inset: -3px; border-radius: 999px; border: 3px solid rgba(17,24,39,0.5); opacity: 0"></span></span></div></div><span aria-hidden="true" style="position: absolute; left: -16px; top: 13.2%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 999px; background: #F2E15A; color: #111827; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255,255,255,0.85); z-index: 60">3</span></div><button type="button" data-h-click="toggleDemo" data-hp-demo-btn="1" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D6CB; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><svg data-hp-ico-pause="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg><svg data-hp-ico-play="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none"><path d="M7 4.5v15l12-7.5z"></path></svg><span data-hp-btn-label="1">Animation pausieren</span></button></div>
-<div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #F2E15A; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">3</span>Beobachtung im Test</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Überspringen wurde nicht sofort gefunden</span><span style="font-size: 16px; color: #374151">Vorher wurden andere Interaktionen ausprobiert, zum Beispiel ein Tippen auf den Stepper. Überspringen lag im Drei-Punkte-Menü – und das wurde als Einstellungsmenü gelesen.</span></div>
+<div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #F2E15A; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">3</span>Beobachtung im Test</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Überspringen wurde nicht sofort gefunden</span><span style="font-size: 16px; color: #374151">Testpersonen probierten zuerst andere Wege aus, etwa einen Tipp auf den Stepper.</span><span style="font-size: 16px; color: #374151"><strong>Drei-Punkte-Icon</strong> · Das Icon oben links wurde als Einstellungsmenü verstanden. Die Testpersonen suchten dort keine Aktionen für die aktuelle Übung.</span></div>
 </div>
 <div aria-hidden="true" style="display: flex; justify-content: center; margin: 28px 0; color: #9CA3AF"><svg width="20" height="36" viewBox="0 0 20 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v30"></path><path d="M3 25l7 8 7-8"></path></svg></div>
 <div style="display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: center; gap: 24px 56px">
-<div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #111827; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #7CBFEE; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">3</span>Änderung im Hi-Fi</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Überspringen ist jetzt ein eigener Button</span><span style="font-size: 16px; color: #374151">Sichtbar direkt am Video. Ein Tipp öffnet „Übung überspringen“, gedrückt halten bestätigt – so passiert nichts aus Versehen, ganz ohne zusätzliches Modal.</span></div>
+<div style="flex: 1 1 300px; min-width: 0; max-width: 460px; align-self: center; background: #FFFFFF; border: 1px solid #111827; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><span style="width: 22px; height: 22px; border-radius: 999px; background: #7CBFEE; color: #111827; display: flex; align-items: center; justify-content: center; letter-spacing: 0">3</span>Änderung im Hi-Fi</span><span style="font-size: 20px; font-weight: 600; line-height: 1.3">Überspringen ist jetzt ein eigener Button</span><span style="font-size: 16px; color: #374151">Sichtbar direkt am Video. Ein Tipp öffnet „Übung überspringen“, gedrückt halten bestätigt – so passiert nichts aus Versehen, ganz ohne zusätzliches Modal. Auch „Wiederholen“ hat einen eigenen Button.</span></div>
 <div data-hp-demo-wrap="1" style="display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #111827; color: #FFFFFF; font-size: 13px; font-weight: 600">Hi-Fi · nachher</span><div style="position: relative; width: 240px; height: 519px; flex: 0 0 auto"><div data-hp-demo="skip-after" role="img" aria-label="Animation: Im Hi-Fi tippt ein Finger auf den Überspringen-Button. Er öffnet sich zu „Übung überspringen – zum Bestätigen halten“; gedrückt halten füllt ihn, dann geht es direkt weiter zu Übung 2 von 4." style="position: relative; width: 240px; height: 519px; border-radius: 28px; overflow: hidden; background: #F3F4F6; box-shadow: 0 0 0 1px rgba(17,24,39,0.1), 0 20px 40px -24px rgba(17,24,39,0.35)"><div style="position: absolute; left: 0; top: 0; width: 414px; height: 896px; transform: scale(0.57971); transform-origin: 0 0; font-family: 'Figtree', system-ui, sans-serif; color: #111827"><img src="assets/c1721bd3406c1a61db80d572eafc7aff.png" alt="" style="position: absolute; left: 0; top: 0; width: 414px; height: 896px"><div class="hp-demo-anim hp-skipB-pill" style="position: absolute; right: 34px; top: 166px; width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; box-shadow: 0 6px 18px rgba(17,24,39,0.16); overflow: hidden; z-index: 20"><span class="hp-demo-anim hp-skipB-fill" style="position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(246,168,120,0.65), rgba(244,105,60,0.65))"></span><span style="position: absolute; left: 12px; top: 12px"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5v11l8.5-5.5zM12.5 6.5v11l8.5-5.5z" fill="#111827"></path></svg></span><span class="hp-demo-anim hp-skipB-text" style="position: absolute; left: 44px; top: 6px; white-space: nowrap; opacity: 0"><span style="display: block; font-size: 14px; font-weight: 600; color: #111827; line-height: 17px">Übung überspringen</span><span style="display: block; font-size: 11px; color: #55544A; line-height: 15px">Zum Bestätigen halten</span></span></div><img class="hp-demo-anim hp-skipB-next" src="assets/6e28f2b874b9eacf8456afa216b0768f.png" alt="" style="position: absolute; left: 0; top: 0; width: 414px; height: 896px; opacity: 0; z-index: 40"><span aria-hidden="true" class="hp-demo-anim hp-cur-skipB" style="position: absolute; left: 0; top: 0; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 999px; background: rgba(17,24,39,0.28); border: 3px solid #FFFFFF; box-shadow: 0 6px 18px rgba(17,24,39,0.3); z-index: 50; pointer-events: none"><span class="hp-demo-anim hp-cur-skipB-ring" style="position: absolute; inset: -3px; border-radius: 999px; border: 3px solid rgba(17,24,39,0.5); opacity: 0"></span></span></div></div><span aria-hidden="true" style="position: absolute; left: calc(100% + 2px); top: 21%; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 999px; background: #7CBFEE; color: #111827; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(255,255,255,0.85); z-index: 60">3</span></div><button type="button" data-h-click="toggleDemo" data-hp-demo-btn="1" style="display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D9D6CB; background: #FFFFFF; color: #111827; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><svg data-hp-ico-pause="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg><svg data-hp-ico-play="1" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display: none"><path d="M7 4.5v15l12-7.5z"></path></svg><span data-hp-btn-label="1">Animation pausieren</span></button></div>
 </div>
 </article>
 
+<style>
+.hp-transition-phone{position:relative;container-type:inline-size;width:100%;aspect-ratio:414/896;overflow:hidden;border-radius:28px;background:#f0f1f3;color:#111827;box-shadow:0 12px 30px -15px #17203355;font-family:Figtree,system-ui,sans-serif}
+.hp-transition-phone small{display:block;color:#4b5563;font-size:3.38cqw;line-height:1.4}
+.hp-transition-back,.hp-transition-close{position:absolute;z-index:2;top:5.36%;left:8.21%;display:grid;place-items:center;width:10.63%;aspect-ratio:1;border:1px solid #fff9;border-radius:50%;background:#ffffff80;font-size:6cqw}
+.hp-transition-arrow-icon{display:block;width:5.8cqw;height:5.8cqw;flex:none;color:#000}
+.hp-transition-back{box-sizing:border-box;background:#ffffff9e;border-color:#ffffffd9;backdrop-filter:blur(8px);box-shadow:0 4px 7px #45593d0f}
+.hp-transition-close{left:auto;right:8.21%}
+.hp-transition-stepper{position:absolute;top:12%;left:8.21%;right:8.21%;z-index:2;display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:2%;font-size:2.9cqw;color:#4b5563}
+.hp-transition-stepper span{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw 1cqw}
+.hp-transition-stepper span:first-child,.hp-transition-stepper span:last-child{grid-template-columns:1fr}
+.hp-transition-stepper i{grid-row:2;height:1.45cqw;border-radius:4px;background:linear-gradient(90deg,#ebd6bc,#eae4b7)}
+.hp-transition-stepper span:first-child i{background:linear-gradient(90deg,#ff8a8a,#ffaa78)}
+.hp-transition-stepper span:last-child i{background:linear-gradient(90deg,#b9dbe9,#c4e7ca)}
+.hp-transition-stepper span:first-child{color:#111827;font-weight:700}
+.hp-transition-phone[data-complete] .hp-transition-stepper span:first-child{color:#4b5563;font-weight:400}
+.hp-transition-phone[data-complete] .hp-transition-stepper span:first-child i{opacity:.42}
+.hp-transition-phone[data-complete] .hp-transition-stepper span:nth-child(2){color:#111827;font-weight:700}
+.hp-transition-phone[data-complete] .hp-transition-stepper span:nth-child(2) i:first-of-type{background:linear-gradient(90deg,#ffa878,#ffca66)}
+.hp-transition-start,.hp-transition-destination{position:absolute;inset:0;transition:opacity 300ms ease-out}
+.hp-transition-destination{opacity:0;pointer-events:none}
+.hp-transition-phone[data-complete] .hp-transition-destination{opacity:1}
+.hp-transition-phone[data-complete] .hp-transition-start{opacity:0;pointer-events:none}
+.hp-transition-success{position:absolute;top:33%;width:100%;text-align:center;display:grid;justify-items:center;gap:1.2cqw;font-size:5.8cqw;letter-spacing:-.05cqw}
+.hp-transition-success>span{display:grid;place-items:center;width:23.2%;aspect-ratio:1;margin-bottom:5cqw;border-radius:50%;background:linear-gradient(135deg,#5a6170eb,#353b47eb);box-shadow:0 1.8cqw 4cqw #0f14244b}
+.hp-transition-success i{width:7.8cqw;height:4.15cqw;transform:translateY(-13%) rotate(-48deg);border:solid white;border-width:0 0 max(2px,1cqw) max(2px,1cqw);border-radius:1px}
+.hp-transition-preview{position:absolute;top:60%;left:3.86%;right:3.86%;font-size:3.86cqw}
+.hp-transition-count{padding-left:2.9cqw;margin-bottom:1.93cqw;font-weight:600;font-variant-numeric:tabular-nums}
+.hp-transition-card{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:2.9cqw;padding:3.14cqw;border:1px solid #fff;border-radius:5.8cqw;background:#ffffff55;box-shadow:0 2cqw 6cqw #45593d16}
+.hp-transition-card small{margin-top:.7cqw}
+.hp-transition-fill{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#ffa878 0%,#ffb075 25%,#ffb972 50%,#ffc16c 75%,#ffca66 100%);clip-path:inset(0 calc(100% - var(--transition-fill,0%)) 0 0)}
+.hp-transition-thumb{flex:0 0 13.53cqw;aspect-ratio:1;border-radius:3.86cqw;background:#e5e7eb}
+.hp-transition-next{position:absolute;bottom:3.8%;left:8.21%;width:83.58%;padding:3.86cqw 2cqw;border:1px solid #ffffff80;border-radius:50px;background:linear-gradient(90deg,#5a6170eb,#353b47eb);box-shadow:0 2cqw 4.8cqw #0f14244b;color:#fff;cursor:pointer;font:500 3.86cqw/1.5 Figtree,system-ui,sans-serif}
+.hp-transition-destination img{position:absolute;top:17%;left:5%;width:90%;height:53%;object-fit:contain;mix-blend-mode:multiply}
+.hp-transition-exercise{position:absolute;inset:70.4% 0 0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:3.5cqw;padding:5.8cqw;background:#f4f9fbd9;border:1px solid white;border-radius:10cqw 10cqw 0 0}
+.hp-transition-exercise>div{display:flex;justify-content:space-between;font-size:3.38cqw;color:#4b5563}
+.hp-transition-exercise>strong{font-size:7.2cqw;font-weight:400;line-height:1.15}
+.hp-transition-play{display:grid;place-items:center;justify-self:center;width:30cqw;aspect-ratio:1;background:radial-gradient(at 25% 80%,#8ecfda,#d8d89d 66%,#e6e5bb);border:1px solid white;border-radius:50%}.hp-transition-play svg{display:block;width:9.2cqw;height:9.2cqw}
+.hp-transition-control{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:999px;border:1px solid #D9D6CB;background:#fff;color:#111827;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.hp-transition-control[data-paused="true"] .hp-transition-pause-icon,.hp-transition-control[data-paused="false"] .hp-transition-resume-icon{display:none}
+@media(prefers-reduced-motion:reduce){.hp-transition-start,.hp-transition-destination{transition:none}}
+.hp-transition-marker,.hp-transition-card-marker{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#7CBFEE;color:#111827;font:700 12px/1 Figtree,system-ui,sans-serif;font-style:normal}
+.hp-transition-card-marker{margin-right:4px;vertical-align:middle}
+.hp-transition-marker{position:absolute;top:61%;right:5.6%;z-index:3;box-shadow:0 0 0 2px #fff}
+.hp-transition-mid .hp-transition-marker,.hp-transition-card-marker-mid{background:#F2E15A}
+.hp-transition-mid{background:#fff;font-family:"Work Sans",Figtree,system-ui,sans-serif}
+.hp-mid-header{position:absolute;inset:0 0 auto;height:9.82%;z-index:4;display:flex;align-items:center;gap:3.86cqw;padding:4cqw 3.86cqw 0;border-bottom:1px solid #efeff0;background:#fff;color:#111827;font-size:3.86cqw;font-weight:600;box-sizing:border-box}
+.hp-transition-mid .hp-transition-success{top:33.7%;gap:1.55cqw;font-size:5.8cqw;letter-spacing:normal}
+.hp-transition-mid .hp-transition-success>span{background:#4b5563;box-shadow:none;margin-bottom:4.5cqw}
+.hp-transition-mid .hp-transition-success strong{font-weight:500}
+.hp-transition-mid .hp-transition-preview{top:56.1%;left:5.8%;right:5.8%}
+.hp-transition-mid .hp-transition-card,.hp-transition-mid-fill{display:flex;align-items:center;gap:2.9cqw;padding:2.9cqw;box-sizing:border-box}
+.hp-transition-mid .hp-transition-card{border:1px solid #dfe2e6;border-radius:2.9cqw;box-shadow:none;background:#fff}
+.hp-transition-mid .hp-transition-card strong{font-weight:600}
+.hp-transition-mid .hp-transition-thumb{border-radius:1.93cqw;background:#f0f1f3}
+.hp-transition-mid-fill{position:absolute;inset:0;background:#4b5563;color:#fff;clip-path:inset(0 calc(100% - var(--transition-fill,0%)) 0 0)}
+.hp-transition-mid-fill .hp-transition-thumb{background:#697585}
+.hp-transition-mid-fill small{color:#f1f5f9}
+.hp-transition-mid .hp-transition-marker{top:54.5%;right:4%}
+.hp-transition-mid .hp-transition-next{bottom:3.6%;background:#111827;border:0;border-radius:3.86cqw;box-shadow:none}
+.hp-transition-mid .hp-transition-destination{background:#f0f1f3}
+.hp-mid-exercise-nav{position:absolute;top:11.6%;left:5%;right:5%;display:grid;grid-template-columns:9% repeat(4,1fr) 9%;gap:1.4cqw;align-items:center;font-size:6cqw;line-height:1}
+.hp-mid-exercise-nav i{height:.97cqw;background:#cfd3d8;border-radius:4px}
+.hp-mid-exercise-nav i:nth-child(2),.hp-mid-exercise-nav i:nth-child(3){background:#111827}
+.hp-mid-exercise-nav span:last-child{text-align:right}
+.hp-mid-video{position:absolute;top:33%;left:29%;width:41%;height:auto}
+.hp-mid-scrubber{position:absolute;left:11%;right:11%;top:64.4%;height:2px;background:#4b5563}
+.hp-mid-scrubber::before{content:"";position:absolute;left:5.5%;top:50%;transform:translateY(-50%);width:3.6cqw;aspect-ratio:1;border-radius:50%;background:#4b5563}
+.hp-mid-exercise-panel{position:absolute;inset:68% 0 0;padding:4.8cqw;box-sizing:border-box;background:#fff;border-radius:5.8cqw 5.8cqw 0 0}
+.hp-mid-exercise-panel>strong{display:block;margin-top:1cqw;font-size:6.7cqw;font-weight:500;line-height:1.12}
+.hp-mid-timer{display:flex;align-items:center;justify-content:space-between;margin-top:4.5cqw}
+.hp-mid-timer b{display:block;font-size:12.6cqw;line-height:1.05;margin-bottom:1.2cqw}
+.hp-mid-timer>span{display:grid;place-items:center;width:17.4cqw;aspect-ratio:1;border-radius:50%;background:#111827;color:#fff;font-size:4.8cqw}
+.hp-mid-exercise-panel p{margin:3.8cqw 0 0;padding:3cqw;border-radius:2.9cqw;background:#f0f1f3;color:#4b5563;font-size:3.38cqw;line-height:1.4}
+</style>
+<article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
+  <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+    <span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #F8F0B8; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">4 · Weitere Beobachtung</span>
+    <h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); line-height: 1.15; font-weight: 600; letter-spacing: -0.015em">Übergang zur nächsten Übung</h3>
+  </div>
+  <div style="margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px">
+    <figure style="margin: 0; width: min(100%, 240px); display: flex; flex-direction: column; gap: 12px; align-items: center">
+      <figcaption style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #EDEBE3; color: #111827; font-size: 13px; font-weight: 600">Mid-Fi · Teststand</figcaption>
+      <div class="hp-transition-phone hp-transition-mid" data-transition-demo="mid">
+  <div class="hp-mid-header"><svg class="hp-transition-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12H4m6.5-6.5L4 12l6.5 6.5"/></svg>Alltagsform</div>
+  <div class="hp-transition-start">
+    <div class="hp-transition-success"><span aria-hidden="true"><i></i></span><strong>Pendeln geschafft</strong><small>Warm-Up abgeschlossen</small></div>
+    <div class="hp-transition-preview">
+      <div class="hp-transition-card">
+        <span class="hp-transition-thumb" aria-hidden="true"></span>
+        <div><strong>Rotation im Ellenbogen</strong><small>45 Sek · 3 Durchgänge</small></div>
+        <div class="hp-transition-mid-fill" aria-hidden="true">
+          <span class="hp-transition-thumb"></span>
+          <div><strong>Rotation im Ellenbogen</strong><small>45 Sek · 3 Durchgänge</small></div>
+        </div>
+      </div>
+    </div>
+    <span class="hp-transition-marker" aria-hidden="true">4</span>
+    <button type="button" class="hp-transition-next">Weiter</button>
+  </div>
+  <div class="hp-transition-destination" aria-hidden="true">
+    <div class="hp-mid-exercise-nav" aria-hidden="true">
+      <span>⋮</span><i></i><i></i><i></i><i></i><span>×</span>
+    </div>
+    <svg class="hp-mid-video" aria-hidden="true" viewBox="0 0 170 170" fill="none" stroke="#afb1b6" stroke-width="4">
+      <circle cx="56" cy="111" r="50"/><path d="M108 10 163 106 53 106Z"/>
+    </svg>
+    <span class="hp-mid-scrubber" aria-hidden="true"></span>
+    <div class="hp-mid-exercise-panel">
+      <small>Hauptteil · Übung 2 von 4</small>
+      <strong>Rotation im Ellenbogen</strong>
+      <div class="hp-mid-timer">
+        <div><b>45s</b><small>Durchgang 1 von 3</small></div>
+        <span aria-hidden="true">⏵ı</span>
+      </div>
+      <p>Ziehen ist okay, stechender Schmerz nicht. Dann pausieren.</p>
+    </div>
+  </div>
+</div>
+<button type="button" class="hp-transition-control" data-paused="false">
+  <svg class="hp-transition-pause-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+  <svg class="hp-transition-resume-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+  <span>Animation pausieren</span>
+</button>
+    </figure>
+    <div style="flex: 1 1 300px; min-width: 0; max-width: 460px; background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><i class="hp-transition-card-marker hp-transition-card-marker-mid" aria-hidden="true">4</i> Beobachtung im Test</span>
+      <span style="font-size: 20px; font-weight: 600; line-height: 1.3">Der Countdown war schwer zu erkennen</span>
+      <span style="font-size: 16px; color: #374151">Im getesteten Mid-Fi sah man die Vorschau und den Button „Weiter“. Ein Hinweis darauf, wann es weitergeht, fehlte. Die Animation in Graphit veranschaulicht den Übergang in dieser Case Study.</span>
+    </div>
+  </div>
+  <div aria-hidden="true" style="display: flex; justify-content: center; margin: 28px 0; color: #9CA3AF"><svg width="20" height="36" viewBox="0 0 20 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v30M3 25l7 8 7-8"/></svg></div>
+  <div style="display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: center; gap: 24px 56px">
+    <div style="flex: 1 1 300px; min-width: 0; max-width: 460px; background: #FFFFFF; border: 1px solid #111827; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4B5563"><i class="hp-transition-card-marker" aria-hidden="true">4</i> Änderung im Hi-Fi</span>
+      <span style="font-size: 20px; font-weight: 600; line-height: 1.3">Die Vorschau zeigt den Fortschritt</span>
+      <span style="font-size: 16px; color: #374151">Die Vorschaukarte füllt sich über zehn Sekunden. Danach öffnet sich automatisch die nächste Übung. Über „Nächste Übung“ geht es auch direkt weiter.</span>
+    </div>
+    <figure style="margin: 0; width: min(100%, 240px); display: flex; flex-direction: column; gap: 12px; align-items: center">
+      <figcaption style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #111827; color: #FFFFFF; font-size: 13px; font-weight: 600">Hi-Fi V2 · nachher</figcaption>
+      <div class="hp-transition-phone" data-transition-demo>
+  <div class="hp-transition-stepper" aria-hidden="true">
+    <span>Warm-Up<i></i></span><span>Hauptteil<i></i><i></i></span><span>Cooldown<i></i></span>
+  </div>
+  <span class="hp-transition-back" aria-hidden="true"><svg class="hp-transition-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12H4m6.5-6.5L4 12l6.5 6.5"/></svg></span>
+  <div class="hp-transition-start">
+    <div class="hp-transition-success"><span aria-hidden="true"><i></i></span><strong>Pendeln geschafft</strong><small>Warm-Up abgeschlossen</small></div>
+    <span class="hp-transition-marker" aria-hidden="true">4</span>
+    <div class="hp-transition-preview">
+      <div class="hp-transition-count">Weiter geht’s in <span data-transition-count>10</span></div>
+      <div class="hp-transition-card">
+        <div class="hp-transition-fill" aria-hidden="true"></div>
+        <span class="hp-transition-thumb" aria-hidden="true"></span>
+        <div><strong>Rotation im Ellenbogen</strong><small>45 Sek · 3 Durchgänge</small></div>
+      </div>
+    </div>
+    <button type="button" class="hp-transition-next">Nächste Übung</button>
+  </div>
+  <div class="hp-transition-destination" aria-hidden="true">
+    <span class="hp-transition-close" aria-hidden="true">×</span>
+    <img src="assets/c00522307f12c72291b7951b5adcc82c.png" alt="" loading="lazy" width="240">
+    <div class="hp-transition-exercise">
+      <div><b>Übung 2 von 4</b><span>Durchgang 1 von 3</span></div>
+      <strong>Rotation im Ellenbogen</strong>
+      <span class="hp-transition-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M7 3v18l15-9Z"/></svg></span>
+    </div>
+  </div>
+</div>
+<button type="button" class="hp-transition-control" data-paused="false">
+  <svg class="hp-transition-pause-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+  <svg class="hp-transition-resume-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+  <span>Animation pausieren</span>
+</button>
+    </figure>
+  </div>
+</article>
+<script>
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const phone of document.querySelectorAll('[data-transition-demo]')) {
+    const control = phone.closest('figure').querySelector('.hp-transition-control');
+    const advance = phone.querySelector('.hp-transition-next');
+    const seconds = phone.querySelector('[data-transition-count]');
+    const destination = phone.querySelector('.hp-transition-destination');
+    const intro = phone.querySelector('.hp-transition-start');
+    const duration = seconds ? 10250 : 10000;
+    let elapsed = 0;
+    let startTime = 0;
+    let frame = 0;
+    let state = reducedMotion.matches ? 'paused' : 'ready';
+    let complete = false;
+    const holdTime = 1800;
+    const controlLabel = control.querySelector('span');
+
+    function updateControl() {
+      const paused = state === 'paused';
+      control.dataset.paused = String(paused);
+      controlLabel.textContent = paused ? 'Animation abspielen' : 'Animation pausieren';
+    }
+    updateControl();
+
+    function paint() {
+      const progress = Math.min(1, elapsed / 10000);
+      phone.style.setProperty('--transition-fill', (progress * 100) + '%');
+      if (seconds) {
+        const countdown = String(Math.max(0, 10 - Math.floor(elapsed / 1000)));
+        if (seconds.textContent !== countdown) seconds.textContent = countdown;
+      }
+    }
+
+    function showDestination() {
+      complete = true;
+      if (!advance) return;
+      phone.setAttribute('data-complete', '');
+      intro.setAttribute('aria-hidden', 'true');
+      destination.setAttribute('aria-hidden', 'false');
+      if (document.activeElement === advance) control.focus({ preventScroll: true });
+      advance.disabled = true;
+    }
+
+    function reset(now) {
+      elapsed = 0;
+      startTime = now;
+      complete = false;
+      if (advance) {
+        phone.removeAttribute('data-complete');
+        intro.removeAttribute('aria-hidden');
+        destination.setAttribute('aria-hidden', 'true');
+        advance.disabled = false;
+      }
+    }
+
+    function tick(now) {
+      elapsed = now - startTime;
+      if (elapsed >= duration && !complete) showDestination();
+      if (elapsed >= duration + holdTime) reset(now);
+      paint();
+      frame = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      state = 'playing';
+      startTime = performance.now() - elapsed;
+      frame = requestAnimationFrame(tick);
+      updateControl();
+    }
+
+    function pause(nextState) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      state = nextState;
+      updateControl();
+    }
+
+    control.addEventListener('click', () => {
+      if (state === 'playing' || state === 'ready') pause('paused');
+      else play();
+    });
+    if (advance) {
+      advance.addEventListener('click', () => {
+        elapsed = duration;
+        startTime = performance.now() - elapsed;
+        paint();
+        showDestination();
+      });
+    }
+    function updateVisibility() {
+      const {top, bottom, height} = phone.getBoundingClientRect();
+      const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
+      if (visible >= height * .22 && !reducedMotion.matches &&
+          (state === 'ready' || state === 'offscreen')) play();
+      else if (visible <= 0 && state === 'playing') pause('offscreen');
+    }
+    let visibilityFrame = 0;
+    function scheduleVisibilityCheck() {
+      if (visibilityFrame) return;
+      visibilityFrame = requestAnimationFrame(() => {
+        visibilityFrame = 0;
+        updateVisibility();
+      });
+    }
+    window.addEventListener('scroll', scheduleVisibilityCheck, {capture: true, passive: true});
+    window.addEventListener('resize', scheduleVisibilityCheck, {passive: true});
+    window.addEventListener('load', scheduleVisibilityCheck, {once: true});
+    scheduleVisibilityCheck();
+  }
+})();
+</script>
 <article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px"><span style="align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: #D6EFE7; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Iteration</span><h3 style="margin: 0; font-size: clamp(24px, 2.8vw, 30px); font-weight: 600; letter-spacing: -0.015em">Pause: vom Countdown zur Atempause</h3></div>
 <div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 64px">
@@ -1287,8 +1935,8 @@ Alle Projekte
 <article style="margin-top: 80px; border-top: 1px solid #E7E5DC; padding-top: 40px">
 <h3 style="margin: 0; font-size: clamp(22px, 2.4vw, 26px); font-weight: 600">Weitere Beobachtungen</h3>
 <div style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; font-weight: 600">Übergangsscreen: unklar, was gerade abläuft</span><span style="font-size: 15px; color: #374151">Eine statische Karte mit „Weiter geht’s in 10“ wurde nicht als Countdown gelesen. Jetzt füllt sich die Vorschau-Karte in den Phasenfarben, und der Stepper ist farbig.</span></div><div style="display: flex; gap: 12px; justify-content: center"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center"><img src="assets/bf9b909cdbe16736210d659bee0f8a43.png" alt="Mid-Fi-Übergang mit statischer Karte" style="display: block; width: 130px; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(17,24,39,0.1)"><figcaption style="font-size: 12px; color: #4B5563">Mid-Fi</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px; align-items: center"><img src="assets/0ce01b44218192ba35d9d40a8901bab1.png" alt="Hi-Fi-Übergang mit Fortschritt auf der Karte" style="display: block; width: 130px; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(17,24,39,0.1)"><figcaption style="font-size: 12px; color: #4B5563">Hi-Fi</figcaption></figure></div></div>
-<div style="display: flex; flex-direction: column; gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; font-weight: 600">Drei-Punkte-Icon wurde anders interpretiert</span><span style="font-size: 15px; color: #374151">Das Menü oben links wurde als Einstellungsmenü gelesen, nicht als Ort für Übungsaktionen. Es ist entfallen – Überspringen und Wiederholen haben jetzt eigene Buttons.</span></div><div style="background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; font-weight: 600">Microcopy beim Wochenziel teils unklar</span><span style="font-size: 15px; color: #374151">Klarere Formulierung: <span style="background: #FFF4D1; outline: 1px dashed #C9A227; border-radius: 4px; padding: 0 4px">[alt]</span> → „Dein Training diese Woche · 0 von 3 geschafft“.</span></div></div>
+
+<div style="display: flex; flex-direction: column; gap: 16px"><div style="background: #FFFFFF; border: 1px solid #E7E5DC; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 6px"><span style="font-size: 17px; font-weight: 600">Microcopy beim Wochenziel teils unklar</span><span style="font-size: 15px; color: #374151">Klarere Formulierung: <span style="background: #FFF4D1; outline: 1px dashed #C9A227; border-radius: 4px; padding: 0 4px">[alt]</span> → „Dein Training diese Woche · 0 von 3 geschafft“.</span></div></div>
 </div>
 </article>
 
