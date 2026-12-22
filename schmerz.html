@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Healphy – Ausblick: Schmerzabfrage und Fortschritt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+html,body{margin:0;min-height:100%;background:#E9EAE6;font-family:'Figtree',system-ui,sans-serif}
+body{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:48px;min-height:100vh;padding:32px 16px;box-sizing:border-box}
+.cap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cap>p{margin:0;font-size:14px;line-height:20px;font-weight:700;color:#4B5563;letter-spacing:.02em}
+/* ===== Fortschritt ===== */
+.pf{position:relative;width:414px;height:896px;border-radius:40px;overflow:hidden;background:#F3F4F6;color:#111827;-webkit-font-smoothing:antialiased;isolation:isolate;box-shadow:0 30px 80px rgba(17,24,39,.18)}
+.pf *{box-sizing:border-box}
+.pf-scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;padding:64px 16px 130px}
+.pf-scroll::-webkit-scrollbar{display:none}
+.pf h1{margin:0 16px;font-size:30px;line-height:38px;font-weight:700;letter-spacing:-.015em}
+.pf-sub{margin:4px 16px 0;font-size:14px;line-height:20px;color:#4B5563}
+.pf-card{position:relative;margin-top:16px;padding:20px 18px;border-radius:24px}
+.pf-card h2{margin:0;font-size:17px;line-height:24px;font-weight:700}
+.pf-p{margin:10px 0 0;font-size:14px;line-height:21px;color:#4B5563}
+.pf-phases{display:flex;gap:6px;margin-top:12px}
+.pf-phases div{flex:1}
+.pf-phases i{display:block;height:6px;border-radius:3px;background:rgba(17,24,39,.08);overflow:hidden;position:relative}
+.pf-phases i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(180deg,#5A6170,#353B47)}
+.pf-phases span{display:block;margin-top:6px;font-size:12px;line-height:16px;color:#6B7280}
+.pf-phases .on span{color:#111827;font-weight:700}
+.pf-cal-h{display:flex;align-items:center;justify-content:space-between}
+.pf-cal-h button{width:32px;height:32px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#111827}
+.pf-cal-h button[disabled]{color:#D1D5DB;cursor:default}
+.pf-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 6px;margin-top:12px;text-align:center}
+.pf-grid em{font-style:normal;font-size:12px;line-height:16px;font-weight:700;color:#6B7280}
+.pf-day{height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:16px;color:#9CA3AF;background:rgba(17,24,39,.04);font-variant-numeric:tabular-nums}
+.pf-day.k{background:linear-gradient(180deg,#C4C9D1,#AEB4BF);color:#1F2937}
+.pf-day.s{background:linear-gradient(180deg,#7D8594,#5D6575);color:#fff}
+.pf-day.x{background:linear-gradient(180deg,#5A6170,#353B47);color:#fff}
+.pf-day.t{box-shadow:inset 0 0 0 1.5px #111827;color:#111827;font-weight:700}
+.pf-day.f{background:transparent;color:#D1D5DB}
+.pf-leg{display:flex;gap:14px;margin-top:14px;font-size:12px;line-height:16px;color:#4B5563}
+.pf-leg span{display:inline-flex;align-items:center;gap:6px}
+.pf-leg i{width:16px;height:10px;border-radius:4px}
+.pf-row{margin-top:14px}
+.pf-row div{display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:#374151}
+.pf-row div b{color:#111827}
+.pf-row i{display:block;margin-top:6px;height:6px;border-radius:3px;background:rgba(17,24,39,.07);position:relative;overflow:hidden}
+.pf-row i b{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.pf-tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;line-height:16px;font-weight:700;color:#4B5563;background:rgba(17,24,39,.06)}
+.pf-pain-h{display:flex;align-items:center;justify-content:space-between}
+.pf-big{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.02em}
+.pf-big i{width:14px;height:14px;border-radius:50%}
+.pf-small{margin:2px 0 0;font-size:13px;line-height:18px;color:#6B7280}
+.pf-chart{display:block;width:100%;height:auto;margin-top:14px;overflow:visible}
+.pf-xl{display:flex;justify-content:space-around;margin-top:4px;font-size:12px;line-height:16px;color:#6B7280}
+.pf-xl b{color:#111827}
+.pf-what{margin-top:14px;padding:14px;border-radius:16px;background:rgba(17,24,39,.04);font-size:13px;line-height:19px;color:#374151}
+.pf-what b{display:block;margin-bottom:4px;color:#111827}
+.pf-nav{position:absolute;left:24px;right:24px;bottom:24px;height:72px;border-radius:999px;display:flex;align-items:center;justify-content:space-around;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.95);box-shadow:0 8px 28px rgba(17,24,39,.12);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.pf-nav span{display:flex;flex-direction:column;align-items:center;gap:3px;width:96px;padding:8px 0;border-radius:999px;font-size:12px;line-height:16px;color:#4B5563}
+.pf-nav span.on{background:#fff;color:#111827;font-weight:700;box-shadow:0 2px 8px rgba(17,24,39,.1)}
+.pf-fade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(243,244,246,0),rgba(243,244,246,.9) 60%);pointer-events:none}
+.ps{--e:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.32,.5,1);position:relative;width:414px;height:896px;border-radius:40px;overflow:hidden;background:#F3F4F6;color:#111827;-webkit-font-smoothing:antialiased;isolation:isolate;box-shadow:0 30px 80px rgba(17,24,39,.18)}
+.ps *{box-sizing:border-box}
+.ps button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ps button:focus-visible{outline:2px solid #111827;outline-offset:3px}
+/* Hintergrundschein in der aktuellen Farbe */
+.ps-bg{position:absolute;left:-60px;top:120px;width:534px;height:520px;border-radius:50%;filter:blur(90px);opacity:.38;background:var(--c1,#8AEC87);transition:background 400ms ease}
+.ps-head{position:absolute;left:32px;right:32px;top:64px}
+.ps-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:700;color:#4B5563}
+.ps-eyebrow i{width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#5A6170,#353B47);display:inline-flex;align-items:center;justify-content:center}
+.ps-head h1{margin:8px 0 0;font-size:30px;line-height:38px;font-weight:400;letter-spacing:-.015em}
+.ps-last{margin-top:14px;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);font-size:13px;line-height:16px;color:#4B5563}
+.ps-last b{color:#111827}
+/* Orb */
+.ps-orbwrap{position:absolute;left:0;right:0;top:252px;height:300px;display:flex;align-items:center;justify-content:center}
+.ps-orb{width:300px;height:300px;overflow:visible}
+.ps-val{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.ps-num{min-height:76px;font-size:72px;line-height:76px;font-weight:600;letter-spacing:-.03em;color:#3B414D;font-variant-numeric:tabular-nums}
+.ps-num.pop{animation:ps-pop 260ms var(--spring)}
+@keyframes ps-pop{0%{transform:scale(.86)}100%{transform:none}}
+.ps-word{font-size:16px;line-height:22px;font-weight:700;color:rgba(59,65,77,.78)}
+.ps[data-empty="1"] .ps-num{min-height:0;height:0;overflow:hidden}
+.ps[data-empty="1"] .ps-word{font-size:17px;color:rgba(59,65,77,.8)}
+.ps[data-empty="1"] .ps-fill{opacity:0}
+.ps[data-empty="1"] .ps-track::before{filter:grayscale(1);opacity:.35}
+.ps[data-empty="1"] .ps-thumb i{background:#C9CDD3}
+.ps .ps-save[disabled]{opacity:.35;cursor:default}
+.ps-hint{position:absolute;left:40px;right:40px;top:566px;min-height:44px;text-align:center;font-size:15px;line-height:22px;color:#4B5563;transition:opacity 180ms ease}
+.ps-hint.out{opacity:0}
+/* Slider */
+.ps-slider{position:absolute;left:34px;right:34px;top:640px;height:84px;touch-action:none;cursor:pointer}
+.ps-track{position:absolute;left:0;right:0;top:22px;height:14px;border-radius:7px;background:rgba(17,24,39,.07);overflow:hidden}
+.ps-track::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#8AEC87,#74D4BF 18%,#FFE459 45%,#FFAB7C 72%,#FF8A8A);opacity:.28}
+.ps-fill{position:absolute;inset:0;background:linear-gradient(90deg,#8AEC87,#74D4BF 18%,#FFE459 45%,#FFAB7C 72%,#FF8A8A);clip-path:inset(0 70% 0 0 round 7px);transition:clip-path 160ms var(--e)}
+.ps-ticks{position:absolute;left:0;right:0;top:46px;display:flex;justify-content:space-between;padding:0 2px}
+.ps-ticks span{width:14px;text-align:center;font-size:12px;line-height:16px;color:#9CA3AF;font-variant-numeric:tabular-nums;transition:color 160ms ease,font-weight 160ms ease}
+.ps-ticks span.on{color:#111827;font-weight:700}
+.ps-ends{position:absolute;left:0;right:0;top:66px;display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:#6B7280}
+.ps-thumb{position:absolute;top:7px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 18px rgba(17,24,39,.18);display:flex;align-items:center;justify-content:center;transition:left 160ms var(--e),transform 200ms var(--spring)}
+.ps-thumb i{width:14px;height:14px;border-radius:50%;background:var(--c2,#74D4BF);transition:background 300ms ease}
+.ps-slider.drag .ps-thumb{transform:scale(1.12);transition:transform 200ms var(--spring)}
+.ps-slider.drag .ps-fill{transition:none}
+/* Aktionen */
+.ps-act{position:absolute;left:34px;right:34px;bottom:34px;display:flex;gap:12px}
+.ps-btn{height:56px;border-radius:999px;font-size:16px;line-height:24px;font-weight:500;display:flex;align-items:center;justify-content:center}
+.ps .ps-skip{flex:0 0 132px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95) !important;box-shadow:0 2px 6px rgba(17,24,39,.06)}
+.ps .ps-save{flex:1;color:#fff;background:linear-gradient(90deg,#5A6170,#3B414D);box-shadow:0 2px 4px rgba(17,24,39,.12),0 8px 20px rgba(17,24,39,.22)}
+.ps .ps-save[disabled]{box-shadow:none}
+.ps-save:active,.ps-skip:active{transform:scale(.98)}
+/* Danke-Zustand */
+.ps-ui{transition:opacity 280ms ease,transform 380ms var(--e)}
+.ps[data-done="1"] .ps-ui{opacity:0;transform:translateY(12px);pointer-events:none}
+.ps-thanks{position:absolute;left:32px;right:32px;top:560px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 320ms ease 200ms,transform 420ms var(--e) 200ms;pointer-events:none}
+.ps[data-done="1"] .ps-thanks{opacity:1;transform:none;pointer-events:auto}
+.ps-thanks h2{margin:0;font-size:24px;line-height:32px;font-weight:700}
+.ps-thanks p{margin:8px 0 0;font-size:15px;line-height:22px;color:#4B5563}
+.ps-again{margin-top:22px !important;height:44px;padding:0 20px !important;border-radius:999px;background:rgba(255,255,255,.6) !important;border:1px solid rgba(255,255,255,.95) !important;font-size:14px;font-weight:500;box-shadow:0 2px 6px rgba(17,24,39,.06)}
+.ps[data-done="1"] .ps-orbwrap{transform:translateY(-40px) scale(.62)}
+.ps-orbwrap{transition:transform 560ms var(--spring)}
+.ps-mini{position:absolute;left:0;right:0;top:470px;height:64px;display:flex;align-items:flex-end;justify-content:center;gap:12px;opacity:0;transition:opacity 300ms ease 300ms}
+.ps[data-done="1"] .ps-mini{opacity:1}
+.ps-mini span{justify-content:flex-end;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:#6B7280}
+.ps-mini b{display:block;width:26px;border-radius:6px;background:rgba(17,24,39,.12)}
+.ps-mini span:last-child b{background:var(--c2)}
+@media (prefers-reduced-motion:reduce){.ps *{transition:none !important;animation:none !important}}
+
+/* Fortschritt v2 */
+.pf-bg{position:absolute;inset:0;pointer-events:none}
+.pf-bg i{position:absolute;border-radius:50%;filter:blur(80px)}
+.pf-bg .b1{left:180px;top:300px;width:320px;height:320px;background:rgba(124,191,238,.55)}
+.pf-bg .b2{left:-120px;top:620px;width:320px;height:320px;background:rgba(143,212,192,.45)}
+.pf-bg .b3{left:-60px;top:40px;width:260px;height:220px;background:rgba(242,225,90,.25)}
+.pf-scroll{z-index:1}
+.pf-fade{z-index:2}.pf-nav{z-index:3}
+.pf-phase{margin:26px 16px 6px}
+.pf-phase h2{margin:0;font-size:20px;line-height:28px;font-weight:700}
+.pf-glass{background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 28px rgba(69,89,61,.08);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.pf-day.k,.pf-row .pf-day.k{background:linear-gradient(90deg,#CDD1D8,#BCC2CB);color:#1F2937}
+.pf-day.s,.pf-row .pf-day.s{background:linear-gradient(90deg,#858D9B,#6F7786);color:#fff}
+.pf-day.x,.pf-row .pf-day.x{background:linear-gradient(90deg,#4F5664,#3B414D);color:#fff}
+.pf-row i b.pf-day{display:block;height:6px;border-radius:3px}
+.pf-day{background:rgba(255,255,255,.45)}
+.pf-day.f{background:transparent}
+.pf-calwin{overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.pf-grid{transition:transform 320ms cubic-bezier(.2,.8,.2,1),opacity 240ms ease}
+.pf-cal-h button[disabled]{color:#D1D5DB;cursor:default}
+.pf-chartwrap{position:relative}
+.pf-bandpath{cursor:help;transition:fill 160ms ease}
+.pf-bandpath.on{fill:rgba(17,24,39,.11)}
+.pf-tip{position:absolute;left:8px;right:8px;top:calc(100% + 40px);padding:12px 14px;border-radius:14px;background:rgba(17,24,39,.92);color:#fff;font-size:13px;line-height:19px;opacity:0;transform:translateY(6px);transition:opacity 180ms ease,transform 220ms cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2}
+.pf-tip b{display:block;margin-bottom:2px}
+.pf-tip.on{opacity:1;transform:none}
+.pf-band{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:4px 10px 4px 6px;border:0;border-radius:999px;background:rgba(255,255,255,.5);font-family:inherit;font-size:12px;line-height:16px;color:#4B5563;cursor:help}
+.pf-band i{width:16px;height:10px;border-radius:3px;background:rgba(17,24,39,.1)}
+.pf-band span{color:#9CA3AF}
+.pf-what{background:rgba(255,255,255,.45)}
+
+/* Schmerzkarte v3 */
+.pf-paincard{overflow:hidden;isolation:isolate}
+.pf-glow{position:absolute;left:30px;top:90px;width:300px;height:220px;border-radius:50%;filter:blur(60px);opacity:.38;z-index:-1;transition:background 500ms ease}
+.pf-pt{transition:r 220ms cubic-bezier(.34,1.32,.5,1)}
+.pf-ptip{position:absolute;left:0;top:0;width:176px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 18px rgba(17,24,39,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:12px;line-height:16px;color:#4B5563;opacity:0;transform:translateY(4px);transition:opacity 160ms ease,transform 200ms cubic-bezier(.2,.8,.2,1),left 180ms cubic-bezier(.2,.8,.2,1),top 180ms cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:3}
+.pf-ptip b{display:block;font-size:14px;line-height:20px;color:#111827}
+.pf-ptip.on{opacity:1;transform:none}
+.pf-pguide{position:absolute;left:0;top:0;width:0;height:0;border-left:1.5px dashed rgba(17,24,39,.28);opacity:0;transition:opacity 160ms ease,left 180ms cubic-bezier(.2,.8,.2,1),top 180ms cubic-bezier(.2,.8,.2,1),height 180ms cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2}
+.pf-pguide.on{opacity:1}
+html.emb,html.emb body{background:transparent!important;padding:0!important;min-height:0!important;margin:0}
+html.emb body{display:block}
+html.emb .cap{display:block}
+html.emb .cap>p{display:none}
+html.emb .pf,html.emb .ps{box-shadow:none!important;border-radius:0!important}
+.pf-band{display:block;width:142px;max-width:100%;overflow:hidden;margin-top:10px;padding:6px 12px 6px 8px;border-radius:16px;background:rgba(255,255,255,.5);font-size:12px;line-height:16px;color:#4B5563;cursor:pointer;outline:none;transition:width 420ms cubic-bezier(.2,.8,.2,1),background 200ms ease,padding 300ms ease}
+.pf-band:focus-visible{box-shadow:0 0 0 2px #111827}
+.pf-bandhead{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.pf-bandhead i{width:16px;height:10px;border-radius:4px;background:rgba(17,24,39,.1)}
+.pf-chev{color:#9CA3AF;transition:transform 300ms cubic-bezier(.2,.8,.2,1)}
+.pf-bandtxt{display:grid;grid-template-rows:0fr;transition:grid-template-rows 380ms cubic-bezier(.2,.8,.2,1)}
+.pf-bandtxt>div{overflow:hidden}
+.pf-bandtxt p{margin:0;padding-top:6px;width:318px;font-size:13px;line-height:19px;color:#374151;opacity:0;transition:opacity 220ms ease}
+.pf-band.open{width:100%;background:rgba(255,255,255,.7);padding:10px 14px 12px 10px}
+.pf-band.open .pf-bandtxt{grid-template-rows:1fr}
+.pf-band.open .pf-bandtxt p{opacity:1;transition-delay:120ms}
+.pf-band.open .pf-chev{transform:rotate(180deg)}
+.pf-xl{padding-left:26px}
+#psGlass,#psRim,#psRim2{display:none}
+
+/* Kalender: Verlauf der jeweiligen Einheitskarte */
+.pf .pf-day.k,.pf .pf-row .pf-day.k{background:radial-gradient(75% 75% at 18% 12%, rgba(242,225,90,.95) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 95% 85%, rgba(124,191,238,.7) 0%, rgba(124,191,238,0) 100%),#EEEEDD;color:#1F2937}
+.pf .pf-day.s,.pf .pf-row .pf-day.s{background:radial-gradient(60% 60% at 32% 18%, rgba(242,225,90,.8) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 88% 58%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(70% 70% at 8% 92%, rgba(143,212,192,.75) 0%, rgba(143,212,192,0) 100%),#E4EEEA;color:#1F2937}
+.pf .pf-day.x,.pf .pf-row .pf-day.x{background:radial-gradient(55% 55% at 92% 6%, rgba(242,225,90,.7) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 42% 72%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(60% 60% at 5% 30%, rgba(143,212,192,.55) 0%, rgba(143,212,192,0) 100%),#D9E8F1;color:#1F2937}
+.pf .pf-grid .pf-day.k,.pf .pf-grid .pf-day.s,.pf .pf-grid .pf-day.x{font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+.pf .pf-grid .pf-day.t{box-shadow:inset 0 0 0 1.5px #111827}
+
+/* Kalender: Füllstand zeigt die Länge, Verlauf die Einheit (wie die Wochenpunkte im Dashboard) */
+.pf .pf-grid .pf-day.k,.pf .pf-leg .pf-day.k,.pf .pf-grid .pf-day.s,.pf .pf-leg .pf-day.s,.pf .pf-grid .pf-day.x,.pf .pf-leg .pf-day.x{position:relative;overflow:hidden;isolation:isolate;background:rgba(255,255,255,.55);color:#1F2937;box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+.pf .pf-grid .pf-day.k::before,.pf .pf-leg .pf-day.k::before,.pf .pf-grid .pf-day.s::before,.pf .pf-leg .pf-day.s::before,.pf .pf-grid .pf-day.x::before,.pf .pf-leg .pf-day.x::before{content:"";position:absolute;left:0;right:0;bottom:0;z-index:-1;background-size:100% 30px;background-position:center bottom}
+.pf .pf-grid .pf-day.k::before,.pf .pf-leg .pf-day.k::before{height:38%;background-image:radial-gradient(75% 75% at 18% 12%, rgba(242,225,90,.95) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 95% 85%, rgba(124,191,238,.7) 0%, rgba(124,191,238,0) 100%);background-color:#EEEEDD}
+.pf .pf-grid .pf-day.s::before,.pf .pf-leg .pf-day.s::before{height:68%;background-image:radial-gradient(60% 60% at 32% 18%, rgba(242,225,90,.8) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 88% 58%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(70% 70% at 8% 92%, rgba(143,212,192,.75) 0%, rgba(143,212,192,0) 100%);background-color:#E4EEEA}
+.pf .pf-grid .pf-day.x::before,.pf .pf-leg .pf-day.x::before{height:100%;background-image:radial-gradient(55% 55% at 92% 6%, rgba(242,225,90,.7) 0%, rgba(242,225,90,0) 100%),radial-gradient(75% 75% at 42% 72%, rgba(124,191,238,.95) 0%, rgba(124,191,238,0) 100%),radial-gradient(60% 60% at 5% 30%, rgba(143,212,192,.55) 0%, rgba(143,212,192,0) 100%);background-color:#D9E8F1}
+.pf .pf-leg .pf-day.k::before,.pf .pf-leg .pf-day.s::before,.pf .pf-leg .pf-day.x::before{background-size:100% 10px}
+.pf .pf-leg i.pf-day{box-shadow:inset 0 0 0 1px rgba(75,85,99,.35)}
+.pf .pf-grid .pf-day.t{box-shadow:inset 0 0 0 1.5px #111827}
+.pf .pf-grid .pf-day.t{outline:1.5px solid #111827;outline-offset:-1.5px}
+
+/* Farbverteilung statt Füllstand: Kurz gelb, Standard grün, Komplett blau */
+.pf .pf-grid .pf-day::before,.pf .pf-leg .pf-day::before{display:none}
+.pf .pf-grid .pf-day.k,.pf .pf-leg .pf-day.k,.pf .pf-row .pf-day.k{background:radial-gradient(90% 90% at 30% 25%, rgba(242,225,90,.95) 0%, rgba(242,225,90,0) 100%),radial-gradient(45% 45% at 100% 100%, rgba(124,191,238,.45) 0%, rgba(124,191,238,0) 100%),#F3EDB5}
+.pf .pf-grid .pf-day.s,.pf .pf-leg .pf-day.s,.pf .pf-row .pf-day.s{background:radial-gradient(90% 90% at 55% 65%, rgba(130,210,170,.95) 0%, rgba(130,210,170,0) 100%),radial-gradient(45% 45% at 0% 0%, rgba(242,225,90,.55) 0%, rgba(242,225,90,0) 100%),radial-gradient(40% 40% at 100% 20%, rgba(124,191,238,.45) 0%, rgba(124,191,238,0) 100%),#D5EDE1}
+.pf .pf-grid .pf-day.x,.pf .pf-leg .pf-day.x,.pf .pf-row .pf-day.x{background:radial-gradient(90% 90% at 60% 60%, rgba(110,180,236,.95) 0%, rgba(110,180,236,0) 100%),radial-gradient(45% 45% at 0% 100%, rgba(143,212,192,.45) 0%, rgba(143,212,192,0) 100%),#CFE3F3}
+
+/* mehr Nebenfarben; Balken von links nach rechts */
+.pf .pf-grid .pf-day.k,.pf .pf-leg .pf-day.k{background:radial-gradient(80% 80% at 25% 25%, rgba(242,225,90,.95) 0%, rgba(242,225,90,0) 100%),radial-gradient(65% 65% at 100% 100%, rgba(124,191,238,.7) 0%, rgba(124,191,238,0) 100%),radial-gradient(45% 45% at 0% 100%, rgba(143,212,192,.5) 0%, rgba(143,212,192,0) 100%),#F1ECC0}
+.pf .pf-grid .pf-day.s,.pf .pf-leg .pf-day.s{background:radial-gradient(80% 80% at 55% 60%, rgba(130,210,170,.95) 0%, rgba(130,210,170,0) 100%),radial-gradient(60% 60% at 0% 0%, rgba(242,225,90,.75) 0%, rgba(242,225,90,0) 100%),radial-gradient(60% 60% at 100% 15%, rgba(124,191,238,.7) 0%, rgba(124,191,238,0) 100%),#D8ECDF}
+.pf .pf-grid .pf-day.x,.pf .pf-leg .pf-day.x{background:radial-gradient(80% 80% at 60% 60%, rgba(110,180,236,.95) 0%, rgba(110,180,236,0) 100%),radial-gradient(60% 60% at 0% 100%, rgba(143,212,192,.7) 0%, rgba(143,212,192,0) 100%),radial-gradient(50% 50% at 0% 0%, rgba(242,225,90,.5) 0%, rgba(242,225,90,0) 100%),#D2E4F1}
+.pf .pf-row .pf-day.k{background:linear-gradient(90deg,#F2E15A 0%,#F2E15A 55%,#B9DCB0 80%,#8EC6EE 100%)}
+.pf .pf-row .pf-day.s{background:linear-gradient(90deg,#F2E15A 0%,#9AD7B6 35%,#82D2AA 65%,#7CBFEE 100%)}
+.pf .pf-row .pf-day.x{background:linear-gradient(90deg,#F2E15A 0%,#8FD4C0 25%,#6EB4EC 55%,#6EB4EC 100%)}
+
+/* Regler kleiner, 4px Abstand zu den Zahlen */
+.ps .ps-slider{height:94px}
+.ps .ps-thumb{top:11px;width:36px;height:36px;margin-left:-18px}
+.ps .ps-thumb i{width:12px;height:12px}
+.ps .ps-ticks{top:51px}
+.ps .ps-ends{top:71px}
+</style>
+</head>
+<body>
+<div class="cap"><p>Schmerzabfrage nach der Einheit</p>
+<div class="ps" data-done="0" data-empty="1" id="ps">
+  <div class="ps-bg" aria-hidden="true"></div>
+  <div class="ps-ui ps-head">
+    <span class="ps-eyebrow"><i aria-hidden="true"><svg width="10" height="8" viewBox="0 0 10 8"><path d="M1 4l2.6 2.6L9 1" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Standardeinheit geschafft</span>
+    <h1>Wie fühlt sich deine Schulter jetzt an?</h1>
+    <span class="ps-last">Letztes Mal: <b>4</b> · Montag</span>
+  </div>
+
+  <div class="ps-orbwrap" aria-hidden="true">
+    <svg class="ps-orb" viewBox="-150 -150 300 300">
+      <defs>
+        <linearGradient id="psG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" id="psS1" stop-color="#8AEC87"/>
+          <stop offset="1" id="psS2" stop-color="#74D4BF"/>
+        </linearGradient>
+        <filter id="psBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+        <filter id="psSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+      </defs>
+      <path id="psHalo" fill="#8AEC87" opacity=".55" filter="url(#psBlur)"/>
+      <path id="psBlob" fill="url(#psG)"/>
+      <path id="psGlass" fill="rgba(255,255,255,.16)"/>
+      <path id="psRim" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2"/>
+      <path id="psRim2" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="6" filter="url(#psSoft)"/>
+    </svg>
+    <div class="ps-val ps-ui"><span class="ps-num" id="psNum"></span><span class="ps-word" id="psWord">Wie stark?</span></div>
+  </div>
+
+  <p class="ps-ui ps-hint" id="psHint"></p>
+
+  <div class="ps-ui ps-slider" id="psSlider" role="slider" tabindex="0" aria-label="Schmerz von 0 bis 10" aria-valuemin="0" aria-valuemax="10" aria-valuetext="Noch nicht gewählt">
+    <div class="ps-track"><div class="ps-fill" id="psFill"></div></div>
+    <div class="ps-thumb" id="psThumb"><i></i></div>
+    <div class="ps-ticks" id="psTicks"></div>
+    <div class="ps-ends"><span>Kein Schmerz</span><span>Stärkster vorstellbarer</span></div>
+  </div>
+
+  <div class="ps-ui ps-act">
+    <button class="ps-btn ps-save" type="button" id="psSave" disabled>Speichern</button>
+  </div>
+
+  <div class="ps-mini" aria-hidden="true">
+    <span><b style="height:30px"></b>Mo</span><span><b style="height:24px"></b>Mi</span><span><b style="height:36px"></b>Fr</span><span><b style="height:30px"></b>Mo</span><span><b id="psMiniToday" style="height:22px"></b>Heute</span>
+  </div>
+  <div class="ps-thanks">
+    <h2>Danke, gespeichert</h2>
+    <p id="psThanksTxt">Deinen Verlauf siehst du unter Fortschritt.</p>
+    <button class="ps-again" type="button" id="psAgain">Nochmal ausprobieren</button>
+  </div>
+</div>
+
+</div>
+
+<div class="cap"><p>Fortschritt mit Schmerzverlauf</p>
+<div class="pf">
+  <div class="pf-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+  <div class="pf-scroll">
+    <h1>Fortschritt</h1>
+    <p class="pf-sub" id="pfSub"></p>
+
+    <section class="pf-phase">
+      <h2 id="pfWeek">Woche 3 von 12</h2>
+      <div class="pf-phases">
+        <div class="on"><i><b id="pfPhaseFill"></b></i><span>Aufbau</span></div>
+        <div><i></i><span>Stabilisierung</span></div>
+        <div><i></i><span>Erhalt</span></div>
+      </div>
+      <p class="pf-p">Du bist in der Aufbauphase. Hier verändert sich noch wenig spürbar. Das ist normal und kein Rückschritt.</p>
+    </section>
+
+    <div class="pf-card pf-glass">
+      <div class="pf-cal-h"><button type="button" id="pfPrev" aria-label="Vorheriger Monat"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><h2 id="pfMonth"></h2><button type="button" id="pfNext" aria-label="Nächster Monat"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div>
+      <div class="pf-calwin" id="pfCalWin"><div class="pf-grid" id="pfGrid"></div></div>
+      <div class="pf-leg"><span><i class="pf-day k"></i>Kurz</span><span><i class="pf-day s"></i>Standard</span><span><i class="pf-day x"></i>Komplett</span><span><i class="pf-day t" style="background:none"></i>Heute</span></div>
+      <p class="pf-p" id="pfPlan">Dein Plan sieht zwei bis drei Tage pro Woche vor. Du liegst darüber.</p>
+    </div>
+
+    <div class="pf-card pf-glass">
+      <h2>Wie du geübt hast</h2>
+      <div id="pfRows"></div>
+    </div>
+
+    <div class="pf-card pf-glass pf-paincard">
+      <i class="pf-glow" id="pfGlow" aria-hidden="true"></i>
+      <div class="pf-pain-h"><h2>Schmerz nach der Einheit</h2><span class="pf-tag">Letzte 3 Wochen</span></div>
+      <div class="pf-big"><i id="pfDot"></i><span id="pfNow">3 von 10</span></div>
+      <p class="pf-small" id="pfNowSub">Heute, direkt nach der Einheit</p>
+      <div class="pf-chartwrap" id="pfWrap">
+        <svg class="pf-chart" id="pfChart" viewBox="0 0 346 160" aria-label="Schmerzverlauf der letzten drei Wochen"></svg>
+        <div class="pf-ptip" id="pfPtip" aria-hidden="true"><b></b><span></span></div>
+      </div>
+      <div class="pf-xl" id="pfXl"></div>
+      <div class="pf-band" id="pfBandBox" tabindex="0" role="button" aria-expanded="false" aria-controls="pfBandTxt">
+        <div class="pf-bandhead"><i></i>Üblicher Bereich<svg class="pf-chev" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.5L7 9l3.5-3.5"/></svg></div>
+        <div class="pf-bandtxt" id="pfBandTxt"><div><p>So stark ist der Schmerz nach den Übungen in dieser Phase der Therapie im Normalfall. Von Woche zu Woche sinkt der Bereich meist etwas.</p></div></div>
+      </div>
+      <div class="pf-what"><b>Was das heißt</b>Deine Werte liegen im üblichen Bereich und sinken leicht. Entscheidend ist nicht die Höhe, sondern dass der Schmerz innerhalb von zwei Stunden nach der Einheit abklingt.</div>
+    </div>
+  </div>
+  <div class="pf-fade"></div>
+  <nav class="pf-nav" aria-label="Navigation">
+    <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20h-5v-6H9v6H4z"/></svg>Home</span>
+    <span class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 15l4-5 3 3 5-6"/></svg>Fortschritt</span>
+    <span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.4 7-5.4s6.2 1.8 7 5.4"/></svg>Profil</span>
+  </nav>
+</div>
+</div>
+
+<script>
+(function () {
+  var ps = document.getElementById('ps'), slider = document.getElementById('psSlider'), thumb = document.getElementById('psThumb'),
+      fill = document.getElementById('psFill'), num = document.getElementById('psNum'), word = document.getElementById('psWord'),
+      hint = document.getElementById('psHint'), ticks = document.getElementById('psTicks'),
+      blob = document.getElementById('psBlob'), halo = document.getElementById('psHalo'), rim = document.getElementById('psRim'),
+      s1 = document.getElementById('psS1'), s2 = document.getElementById('psS2');
+  var val = null, LAST = 4, rim2 = document.getElementById('psRim2'), glass = document.getElementById('psGlass'), save = document.getElementById('psSave');
+  for (var i = 0; i <= 10; i++) { var sp = document.createElement('span'); sp.textContent = i; ticks.appendChild(sp); }
+  // Farbverlauf wie in der App: Cooldown-Grün → Gelb → Warm-Up-Rot
+  var STOPS = [[0, [138, 236, 135]], [.18, [116, 212, 191]], [.45, [255, 228, 89]], [.72, [255, 171, 124]], [1, [255, 138, 138]]];
+  function col(t) {
+    for (var k = 1; k < STOPS.length; k++) if (t <= STOPS[k][0]) { var a = STOPS[k - 1], b = STOPS[k], u = (t - a[0]) / (b[0] - a[0]); return [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * u); }); }
+    return STOPS[STOPS.length - 1][1];
+  }
+  function hex(c) { return '#' + c.map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  var TXT = [
+    [0, 'Kein Schmerz', 'Sehr gut. Genau so soll es sich anfühlen.'],
+    [3, 'Leicht', 'Leichtes Ziehen nach dem Üben ist normal.'],
+    [6, 'Mittel', 'Spürbar, aber okay, wenn es innerhalb von zwei Stunden abklingt.'],
+    [8, 'Stark', 'Das ist viel. Übe beim nächsten Mal langsamer und mit weniger Bewegungsumfang.'],
+    [10, 'Sehr stark', 'Mach bitte eine Pause und sprich mit deiner Physiopraxis, bevor du weiter übst.']
+  ];
+  function txtFor(v) { for (var k = 0; k < TXT.length; k++) if (v <= TXT[k][0]) return TXT[k]; }
+  var GREY = [[201, 205, 211], [168, 174, 185]];
+  function empty() {
+    val = null; ps.setAttribute('data-empty', '1'); save.disabled = true;
+    ps.style.setProperty('--c1', '#C9CDD3'); ps.style.setProperty('--c2', '#A8AEB9');
+    s1.setAttribute('stop-color', hex(GREY[0])); s2.setAttribute('stop-color', hex(GREY[1])); halo.setAttribute('fill', hex(GREY[0]));
+    thumb.style.left = '50%';
+    num.textContent = ''; word.textContent = 'Wie stark?'; hint.textContent = 'Zieh den Regler oder tippe auf eine Zahl.';
+    var sp = ticks.children; for (var k = 0; k < sp.length; k++) sp[k].classList.remove('on');
+    slider.removeAttribute('aria-valuenow'); slider.setAttribute('aria-valuetext', 'Noch nicht gewählt');
+  }
+  function set(v, fromUser) {
+    v = Math.max(0, Math.min(10, Math.round(v)));
+    if (v === val && fromUser) return;
+    val = v; ps.setAttribute('data-empty', '0'); save.disabled = false; var t = v / 10, c = col(t), c2 = col(Math.min(1, t + .12));
+    thumb.style.left = (t * 100) + '%';
+    fill.style.clipPath = 'inset(0 ' + (100 - t * 100) + '% 0 0 round 7px)';
+    ps.style.setProperty('--c1', hex(c)); ps.style.setProperty('--c2', hex(c2));
+    s1.setAttribute('stop-color', hex(c)); s2.setAttribute('stop-color', hex(c2)); halo.setAttribute('fill', hex(c));
+    num.textContent = v; num.classList.remove('pop'); void num.offsetWidth; num.classList.add('pop');
+    var tx = txtFor(v); word.textContent = tx[1];
+    if (hint.textContent !== tx[2]) { hint.classList.add('out'); setTimeout(function () { hint.textContent = tx[2]; hint.classList.remove('out'); }, 160); }
+    var sp = ticks.children; for (var k = 0; k < sp.length; k++) sp[k].classList.toggle('on', k === v);
+    slider.setAttribute('aria-valuenow', v); slider.setAttribute('aria-valuetext', v + ' von 10, ' + tx[1]);
+  }
+  // Orb: ruhig und rund bei 0, unruhig, gezackt und schneller pulsierend bei 10
+  var amp = .3, spd = .5, ph = 0, ph2 = 0, last = performance.now();
+  function shape(R, a, sp, tm, n) {
+    var d = '', N = 64;
+    for (var k = 0; k <= N; k++) {
+      var th = k / N * Math.PI * 2;
+      var w = Math.sin(th * 3 + .6) * Math.sin(tm * sp * 1.1) * .5 + Math.sin(th * 5 + 1.3) * Math.sin(tm * sp * 1.5 + 2) * .35 + Math.sin(th * 7 + 2.1) * Math.sin(tm * sp * 1.9 + 4) * .4 * a;
+      var r = R * (1 + w * .07 * (0.25 + a * 1.6));
+      var x = Math.cos(th) * r, y = Math.sin(th) * r;
+      d += (k ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    return d + 'Z';
+  }
+  function loop(now) {
+    var dt = Math.min(.05, (now - last) / 1000), tgt = val === null ? .12 : val / 10; last = now;
+    amp += (tgt - amp) * .06; spd += ((0.5 + tgt * 1.1) - spd) * .04; ph += dt * spd; ph2 += dt * (1.1 + amp * 1.4);
+    var breathe = 1 + Math.sin(ph2) * (.02 + amp * .02);
+    var R = (82 + amp * 26) * breathe;
+    var d = shape(R, amp, 1, ph, 0);
+    blob.setAttribute('d', d); rim.setAttribute('d', d); glass.setAttribute('d', shape(R * .9, amp, 1, ph + .4, 0)); rim2.setAttribute('d', shape(R * .955, amp, 1, ph, 0)); 
+    halo.setAttribute('d', shape(R * 1.18, amp, 1, ph + 1.7, 0)); halo.setAttribute('opacity', (.35 + amp * .35).toFixed(2));
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+  // Slider bedienen: ziehen, tippen, Tastatur
+  function fromX(x) { var b = slider.getBoundingClientRect(); return (x - b.left) / b.width * 10; }
+  var drag = false;
+  slider.addEventListener('pointerdown', function (e) { drag = true; slider.classList.add('drag'); slider.setPointerCapture(e.pointerId); set(fromX(e.clientX), true); });
+  slider.addEventListener('pointermove', function (e) { if (drag) set(fromX(e.clientX), true); });
+  function end() { drag = false; slider.classList.remove('drag'); }
+  slider.addEventListener('pointerup', end); slider.addEventListener('pointercancel', end);
+  slider.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(val === null ? 0 : val + 1, true); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(val === null ? 0 : val - 1, true); e.preventDefault(); }
+    if (e.key === 'Home') { set(0, true); e.preventDefault(); } if (e.key === 'End') { set(10, true); e.preventDefault(); }
+  });
+  document.getElementById('psSave').addEventListener('click', function () {
+    if (val === null) return; var diff = val - LAST;
+    document.getElementById('psThanksTxt').textContent = diff < 0 ? 'Weniger als beim letzten Mal. Deinen Verlauf siehst du unter Fortschritt.' : diff === 0 ? 'Gleich wie beim letzten Mal. Deinen Verlauf siehst du unter Fortschritt.' : 'Etwas mehr als beim letzten Mal. Das kann schwanken, wichtig ist der Verlauf über die Wochen.';
+    document.getElementById('psMiniToday').style.height = Math.max(4, val * 4) + 'px';
+    ps.setAttribute('data-done', '1');
+  });
+  document.getElementById('psAgain').addEventListener('click', function () { ps.setAttribute('data-done', '0'); empty(); });
+  empty();
+})();
+
+(function () {
+  var MON = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  function day0(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function add(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function key(d) { return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
+  var today = day0(new Date()), wd = (today.getDay() + 6) % 7;
+  // Programmstart: Montag vor zwei Wochen, damit man immer in Woche 3 ist
+  var start = add(today, -wd - 14);
+  // Einheiten: Woche 1 und 2 je drei, diese Woche Montag Kurz (falls vorbei) und heute Standard
+  var PAT = [[1, 'k'], [3, 's'], [5, 'k'], [7 + 1, 'x'], [7 + 3, 'k'], [7 + 4, 's']], S = {}, list = [];
+  PAT.forEach(function (p) { var d = add(start, p[0]); S[key(d)] = p[1]; list.push(d); });
+  if (wd > 0) { var m = add(start, 14); S[key(m)] = 'k'; list.push(m); }
+  S[key(today)] = 's'; list.push(today);
+  document.getElementById('pfSub').textContent = 'Programmstart ' + start.getDate() + '. ' + MON[start.getMonth()];
+  document.getElementById('pfPhaseFill').style.width = (((14 + wd + 1) / 28) * 100).toFixed(0) + '%';
+  // Kalender mit Monatswechsel (Pfeile oder wischen)
+  var first = new Date(start.getFullYear(), start.getMonth(), 1), last = new Date(today.getFullYear(), today.getMonth(), 1), cur = new Date(last);
+  var grid = document.getElementById('pfGrid'), win = document.getElementById('pfCalWin');
+  function paint(dir) {
+    var h = '', y = cur.getFullYear(), mo = cur.getMonth(), off = (new Date(y, mo, 1).getDay() + 6) % 7, n = new Date(y, mo + 1, 0).getDate();
+    ['M', 'D', 'M', 'D', 'F', 'S', 'S'].forEach(function (d) { h += '<em>' + d + '</em>'; });
+    for (var i = 0; i < off; i++) h += '<span></span>';
+    for (var d = 1; d <= n; d++) {
+      var dt = new Date(y, mo, d), k = S[key(dt)], c = 'pf-day' + (k ? ' ' + k : '') + (+dt === +today ? ' t' : '') + (dt > today || dt < start ? ' f' : '');
+      h += '<span class="' + c + '">' + d + '</span>';
+    }
+    document.getElementById('pfMonth').textContent = MON[mo] + ' ' + y;
+    document.getElementById('pfPrev').disabled = +cur <= +first;
+    document.getElementById('pfNext').disabled = +cur >= +last;
+    if (dir) { grid.style.transition = 'none'; grid.style.transform = 'translateX(' + (dir * 40) + 'px)'; grid.style.opacity = '0'; }
+    grid.innerHTML = h;
+    if (dir) { void grid.offsetWidth; grid.style.transition = ''; grid.style.transform = ''; grid.style.opacity = ''; }
+  }
+  function go(dir) { var nx = new Date(cur.getFullYear(), cur.getMonth() + dir, 1); if (nx < first || nx > last) return; cur = nx; paint(dir); }
+  document.getElementById('pfPrev').addEventListener('click', function () { go(-1); });
+  document.getElementById('pfNext').addEventListener('click', function () { go(1); });
+  var sx = null;
+  win.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+  win.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; sx = null; if (dx > 40) go(-1); else if (dx < -40) go(1); });
+  win.addEventListener('pointercancel', function () { sx = null; });
+  paint(0);
+  // Wie du geübt hast
+  var C = { k: 0, s: 0, x: 0 }; for (var q in S) C[S[q]]++;
+  var mx = Math.max(C.k, C.s, C.x), rows = [['Kurzeinheit', 'k'], ['Standardeinheit', 's'], ['Komplette Einheit', 'x']], rh = '';
+  rows.forEach(function (r) { rh += '<div class="pf-row"><div><span>' + r[0] + '</span><b>' + C[r[1]] + '</b></div><i><b class="pf-day ' + r[1] + '" style="width:' + (C[r[1]] / mx * 100) + '%"></b></i></div>'; });
+  document.getElementById('pfRows').innerHTML = rh;
+  var wk = Math.ceil((list.length) / 7);
+  document.getElementById('pfPlan').textContent = 'Dein Plan sieht zwei bis drei Tage pro Woche vor. Du liegst ' + (list.length >= 8 ? 'darüber.' : 'gut im Plan.');
+  // Schmerzverlauf mit stufenweisem üblichem Bereich
+  list.sort(function (a, b) { return a - b; });
+  var VALS = [5, 4, 5, 4, 3, 4, 3, 3], V = list.map(function (d, i) { return VALS[Math.max(0, VALS.length - list.length + i)]; });
+  var W = 346, L0 = 26, R0 = 340, top = 8, bot = 140, span = 21;
+  var STOPS = [[0, [138, 236, 135]], [.18, [116, 212, 191]], [.45, [255, 228, 89]], [.72, [255, 171, 124]], [1, [255, 138, 138]]];
+  function col(t) { for (var k = 1; k < STOPS.length; k++) if (t <= STOPS[k][0]) { var a = STOPS[k - 1], b = STOPS[k], u = (t - a[0]) / (b[0] - a[0]); return 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(a[1][j] + (b[1][j] - a[1][j]) * u); }).join(',') + ')'; } return 'rgb(255,138,138)'; }
+  function y(v) { return bot - v / 10 * (bot - top); }
+  function x(d) { return L0 + ((d - start) / 864e5 + .5) / span * (R0 - L0); }
+  function wx(w) { return L0 + (R0 - L0) / 3 * w; }
+  var BAND = [[3, 6], [2.5, 5.5], [2, 5]];
+  // Polygon mit abgerundeten Ecken
+  function roundPoly(P, r) {
+    var d = '';
+    for (var i = 0; i < P.length; i++) {
+      var p0 = P[(i - 1 + P.length) % P.length], p1 = P[i], p2 = P[(i + 1) % P.length];
+      var v1 = [p0[0] - p1[0], p0[1] - p1[1]], v2 = [p2[0] - p1[0], p2[1] - p1[1]], l1 = Math.hypot(v1[0], v1[1]), l2 = Math.hypot(v2[0], v2[1]);
+      var rr = Math.min(r, l1 / 2, l2 / 2), a = [p1[0] + v1[0] / l1 * rr, p1[1] + v1[1] / l1 * rr], b = [p1[0] + v2[0] / l2 * rr, p1[1] + v2[1] / l2 * rr];
+      d += (i ? 'L' : 'M') + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'Q' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1);
+    }
+    return d + 'Z';
+  }
+  var P = [];
+  BAND.forEach(function (b, i) { P.push([wx(i), y(b[1])]); P.push([wx(i + 1), y(b[1])]); });
+  for (var i2 = 2; i2 >= 0; i2--) { P.push([wx(i2 + 1), y(BAND[i2][0])]); P.push([wx(i2), y(BAND[i2][0])]); }
+  var svg = '<defs><linearGradient id="pfLg" gradientUnits="userSpaceOnUse" x1="0" y1="' + bot + '" x2="0" y2="' + top + '"><stop offset="0" stop-color="#8AEC87"/><stop offset=".18" stop-color="#74D4BF"/><stop offset=".45" stop-color="#FFE459"/><stop offset=".72" stop-color="#FFAB7C"/><stop offset="1" stop-color="#FF8A8A"/></linearGradient></defs>';
+  // leichte Skala
+  [0, 5, 10].forEach(function (v) { svg += '<line x1="' + L0 + '" x2="' + R0 + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(17,24,39,' + (v ? '.06' : '.1') + ')" stroke-dasharray="' + (v ? '2 4' : '') + '"/><text x="' + (L0 - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="10" fill="#9CA3AF" font-family="inherit">' + v + '</text>'; });
+  for (var k2 = 1; k2 < 3; k2++) svg += '<line x1="' + wx(k2) + '" x2="' + wx(k2) + '" y1="' + top + '" y2="' + bot + '" stroke="rgba(17,24,39,.05)"/>';
+  svg += '<path class="pf-bandpath" id="pfBand" d="' + roundPoly(P, 9) + '" fill="rgba(17,24,39,.06)"/>';
+  var pts = list.map(function (d, i) { return [x(d), y(V[i])]; }), line = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L');
+  svg += '<path d="' + line + '" fill="none" stroke="url(#pfLg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pointer-events="none"/>';
+  pts.forEach(function (p, i) { var lt = i === pts.length - 1; svg += '<circle class="pf-pt" data-i="' + i + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (lt ? 6 : 3.5) + '" data-r="' + (lt ? 6 : 3.5) + '" fill="#fff" stroke="url(#pfLg)" stroke-width="' + (lt ? 3 : 2) + '" pointer-events="none"/>'; });
+  var chart = document.getElementById('pfChart'); chart.innerHTML = svg;
+  var nowV = V[V.length - 1], prevV = V[V.length - 2];
+  document.getElementById('pfNow').textContent = nowV + ' von 10';
+  document.getElementById('pfNowSub').textContent = 'Heute, direkt nach der Einheit · davor ' + prevV;
+  var glow = document.getElementById('pfGlow');
+  function tint(v) { var c = col(v / 10); glow.style.background = c; document.getElementById('pfDot').style.background = c; }
+  tint(nowV);
+  var xl = ''; for (var w = 1; w <= 3; w++) xl += w === 3 ? '<b>Woche ' + w + '</b>' : '<span>Woche ' + w + '</span>';
+  document.getElementById('pfXl').innerHTML = xl;
+  // Punkte: magnetisch, in kleinem Radius
+  var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], NAME = { k: 'Kurzeinheit', s: 'Standardeinheit', x: 'Komplette Einheit' };
+  var ptip = document.getElementById('pfPtip'), wrap = document.getElementById('pfWrap'), act = -1, minPy = Math.min.apply(null, pts.map(function (p) { return p[1]; })), guide = document.createElement('i'); guide.className = 'pf-pguide'; guide.setAttribute('aria-hidden', 'true'); wrap.appendChild(guide);
+  function setAct(i) {
+    if (i === act) return; act = i;
+    var cs = chart.querySelectorAll('.pf-pt');
+    for (var k = 0; k < cs.length; k++) { var on = k === i; cs[k].setAttribute('r', on ? 7.5 : cs[k].getAttribute('data-r')); cs[k].classList.toggle('on', on); }
+    if (i < 0) { ptip.classList.remove('on'); guide.classList.remove('on'); tint(nowV); return; }
+    var d = list[i], sc = wrap.clientWidth / W;
+    ptip.querySelector('b').textContent = V[i] + ' von 10';
+    ptip.querySelector('span').textContent = WD[d.getDay()] + ', ' + d.getDate() + '. ' + MON[d.getMonth()].slice(0, 3) + '. · ' + NAME[S[key(d)]];
+    var px = pts[i][0] * sc, py = pts[i][1] * sc;
+    ptip.style.left = Math.max(4, Math.min(wrap.clientWidth - 176, px - 88)) + 'px'; var th = ptip.offsetHeight || 54, tt = Math.min(py, minPy * sc) - th - 16; ptip.style.top = tt + 'px'; guide.style.left = px + 'px'; guide.style.top = (tt + th) + 'px'; guide.style.height = Math.max(0, py - (tt + th) - 9) + 'px'; guide.classList.add('on');
+    ptip.classList.add('on'); tint(V[i]);
+  }
+  chart.addEventListener('pointermove', function (e) {
+    var b = chart.getBoundingClientRect(), sc = W / b.width, mx = (e.clientX - b.left) * sc, my = (e.clientY - b.top) * sc, best = -1, bd = 22;
+    pts.forEach(function (p, i) { var dd = Math.hypot(p[0] - mx, p[1] - my); if (dd < bd) { bd = dd; best = i; } });
+    setAct(best);
+    var inBand = best < 0 && document.elementFromPoint(e.clientX, e.clientY) === document.getElementById('pfBand');
+    bandHover(inBand);
+  });
+  chart.addEventListener('pointerleave', function () { setAct(-1); bandHover(false); });
+  // Legende klappt beim Drüberfahren weich auf
+  var box = document.getElementById('pfBandBox'), band = document.getElementById('pfBand'), pin = false, hov = false;
+  function upd() { var on = pin || hov; box.classList.toggle('open', on); box.setAttribute('aria-expanded', on ? 'true' : 'false'); band.classList.toggle('on', on); }
+  function bandHover(on) { hov = on; upd(); }
+  box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') bandHover(true); });
+  box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') bandHover(false); });
+  box.addEventListener('click', function () { pin = !pin; upd(); });
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pin = !pin; upd(); } });
+})();
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  if (q.get('embed') === '1') document.documentElement.classList.add('emb');
+  var v = q.get('view');
+  if (v) document.querySelectorAll('.cap').forEach(function (c) { if (!c.querySelector(v === 'ps' ? '.ps' : '.pf')) c.remove(); });
+  if (q.get('nonav') === '1') { var nv = document.querySelector('.pf-nav'); if (nv) nv.remove(); }
+  if (q.get('nopain') === '1') { var pc = document.querySelector('.pf-paincard'); if (pc) pc.remove(); }
+  if (q.get('scroll') === 'pain') { var sc = document.querySelector('.pf-scroll'), t = document.querySelector('.pf-paincard'), pv = t && t.previousElementSibling; if (sc && pv) { var go = function () { sc.scrollTop = pv.offsetTop - 24; }; go(); setTimeout(go, 400); if (document.fonts) document.fonts.ready.then(go); } }
+  var home = document.querySelector('.pf-nav span');
+  if (home && window.parent !== window) { home.style.cursor = 'pointer'; home.addEventListener('click', function () { parent.postMessage({ hpGo: 'dash' }, '*'); }); }
+})();
+</script>
+</body>
+</html>
